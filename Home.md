@@ -7,4 +7,4 @@ It is licensed under [EUPL 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl
   ([invite yourself](http://slack.kotlinlang.org/) to kotlinlang.slack.com in case you have not yet an account)
 - Code documentation is hosted on the github-pages site: [https://docs.atriumlib.org](https://docs.atriumlib.org/latest#/doc)
 
-Example projects can be found under [/misc/examples/](https://github.com/robstoll/atrium/tree/master/misc/examples/)
+Example projects can be found under [/samples/](https://github.com/robstoll/atrium/tree/master/samples/)
