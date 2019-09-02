@@ -56,3 +56,13 @@ It should be possible to implement and publish implementation changes (see R2) i
 
 Reasons:
  - Multiple users might have the same need from atrium, while we do not want to fulfil it in the main project. Users should then be able to share alternative implementations.
+
+### R4: No Mutable State at Test Runtime
+*Must/shall*: shall   
+*For whom*: Library author   
+
+As soon as the library is being _used_, it should not be possible to change any state or implementations. 
+
+Reasons:
+ - avoid behaviour that is difficult to predict
+ - avoid race conditions that can in particular occur in parallel test execution
