@@ -52,7 +52,7 @@ Reasons:
 *Must/shall*: shall   
 *For whom*: Library author   
 
-It should be possible to implement and publish implementation changes (see R2) in such a way that several change modules can be combined; even if they target functionality that is implemented in the same class. This can for example be achieved if such modules only delegate to the currently loaded implementation instead of referencing one specific implementation.
+It should be possible to implement and publish implementation changes (see R2) in such a way that several change modules can be combined; even if they target functionality that is implemented in the same class. This can, for example, be achieved if such modules only delegate to the currently loaded implementation instead of referencing one specific implementation.
 
 Reasons:
  - Multiple users might have the same need from atrium, while we do not want to fulfil it in the main project. Users should then be able to share alternative implementations.
@@ -65,4 +65,14 @@ As soon as the library is being _used_, it should not be possible to change any 
 
 Reasons:
  - avoid behaviour that is difficult to predict
- - avoid race conditions that can in particular occur in parallel test execution
+ - avoid race conditions that can, in particular, occur in parallel test execution
+
+### R101: Little Custom Build Logic
+*Must/shall*: shall   
+*For whom*: Library Authors 
+
+The project should follow conventional setups and require as little custom build logic as possible.
+
+Reasons:
+ - test logic can be especially difficult to evolve and maintain
+ - the more non-standard a project setup is, the harder it is for new developers to get going
