@@ -42,8 +42,17 @@ Reasons:
 *Must/shall*: must   
 *For whom*: all   
 
-Users should be able to replace certain parts of atrium’s implementation. In particular, the Reporter, Translation and Assertions implementation should be replaceable. When the implementation is replaced globally, there is no “dangling” entry point that would use the un-replaced functionality. For example: If the user replaces the implementation of `Expect<Any>.toBe`, there is no version of `Expect<Any>.toBe` that could be used to access the old implmentation.
+Users should be able to replace certain parts of atrium’s implementation. In particular, the Reporter, Translation and Assertions implementation should be replaceable. When the implementation is replaced globally, there is no “dangling” entry point that would use the un-replaced functionality. For example: If the user replaces the implementation of `Expect<Any>.toBe`, there is no version of `Expect<Any>.toBe` that could be used to access the old implementation.
 
 Reasons:
  - there may be implementation decisions in that make sense for the project atrium but do not suit all users
  - having multiple implementations of the same “thing” available can lead to subtle bugs
+
+### R3: Combinable, Shareable Implementation Changes
+*Must/shall*: must   
+*For whom*: Library author   
+
+It should be possible to implement and publish implementation changes (see R2) in such a way that several change modules can be combined; even if they target functionality that is implemented in the same class. This can for example be achieved if such modules only delegate to the currently loaded implementation instead of referencing one specific implementation.
+
+Reasons:
+ - Multiple users might have the same need from atrium, while we do not want to fulfil it in the main project. Users should then be able to share alternative implementations.
