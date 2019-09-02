@@ -58,8 +58,8 @@ Reasons:
  - Multiple users might have the same need from atrium, while we do not want to fulfil it in the main project. Users should then be able to share alternative implementations.
 
 ### R4: No Mutable State at Test Runtime
-*Must/shall*: shall   
-*For whom*: Library author   
+*Must/shall*: must   
+*For whom*: all   
 
 As soon as the library is being _used_, it should not be possible to change any state or implementations. 
 
