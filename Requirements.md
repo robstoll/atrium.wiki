@@ -49,7 +49,7 @@ Reasons:
  - having multiple implementations of the same “thing” available can lead to subtle bugs
 
 ### R3: Combinable, Shareable Implementation Changes
-*Must/shall*: must   
+*Must/shall*: shall   
 *For whom*: Library author   
 
 It should be possible to implement and publish implementation changes (see R2) in such a way that several change modules can be combined; even if they target functionality that is implemented in the same class. This can for example be achieved if such modules only delegate to the currently loaded implementation instead of referencing one specific implementation.
