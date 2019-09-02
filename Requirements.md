@@ -8,7 +8,7 @@ We see roughly three Personas using Atrium:
         isGreaterOrEquals(lowerBoundInclusive).and.isLessThan(upperBoundExclusive)
     ```
 
-2. **Long-term User**, a developer which uses Atrium but also invents new simple assertion functions. A user which uses Atrium already for a longer time. This user would come up with something like:
+2. **Long-term User**, a developer which uses Atrium but also invents new simple assertion functions. A user who uses Atrium already for a longer time. This user would come up with something like:
     ```kotlin
     fun Expect<Int>.isEven() = 
         createAndAddAssertion("is", RawString.create("an even number")) { it % 2 == 0 }
@@ -37,3 +37,13 @@ Reasons:
 - Mixing different styles lead to different code in the same codebase which we want to prevent in the first place (a user can depend on two APIs if desired). 
 - the learning curve is higher as there are multiple ways of achieving the same
 - especially newcomers are left in uncertainty which version they should use (fluent or infix) and if there are differences between the two versions
+
+### R2: Global Implementation Replacement
+*Must/shall*: must   
+*For whom*: all   
+
+Users should be able to replace certain parts of atrium’s implementation. In particular, the Reporter, Translation and Assertions implementation should be replaceable. When the implementation is replaced globally, there is no “dangling” entry point that would use the un-replaced functionality. For example: If the user replaces the implementation of `Expect<Any>.toBe`, there is no version of `Expect<Any>.toBe` that could be used to access the old implmentation.
+
+Reasons:
+ - there may be implementation decisions in that make sense for the project atrium but do not suit all users
+ - having multiple implementations of the same “thing” available can lead to subtle bugs
