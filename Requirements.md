@@ -92,5 +92,5 @@ Reasons:
 The project should follow conventional setups and require as little custom build logic as possible.
 
 Reasons:
- - test logic can be especially difficult to evolve and maintain
+ - build logic can be especially difficult to evolve and maintain
  - the more non-standard a project setup is, the harder it is for new developers to get going
