@@ -67,6 +67,24 @@ Reasons:
  - avoid behaviour that is difficult to predict
  - avoid race conditions that can, in particular, occur in parallel test execution
 
+### R5: Test Readability
+*Must/shall*: must   
+*For whom*: Newcomer
+
+All assertions should have predictable behaviour. By reading source code written with atrium’s API, the average Kotlin developer who does not know atrium can understand what is being tested on what.
+
+Reasons:
+ - code reviews are crucial to detect errors in test logic (and thereby potentially in the tested logic)
+
+### R6: Failure Explanations
+*Must/shall*: shall   
+*For whom*: all
+
+When possible, and to the extent possible, users should be able to understand what they need to do in order to fix an assertion failure by just reading the assertion’s failure description.
+
+Reasons:
+ - the more obvious the mistake is after reading an assertion’s failure description, and the less time for manual debugging is needed, the more useful atrium becomes.
+
 ### R101: Little Custom Build Logic
 *Must/shall*: shall   
 *For whom*: Library Authors 
