@@ -85,6 +85,16 @@ When possible, and to the extent possible, users should be able to understand wh
 Reasons:
  - the more obvious the mistake is after reading an assertion’s failure description, and the less time for manual debugging is needed, the more useful atrium becomes.
 
+### R7: Completeness
+*Must/shall*: shall   
+*For whom*: all
+
+atrium’s users should rightfully expect that atrium will offer a convenient way to specify assertions for most situations they will encounter. atrium should hence offer an assertion for anything one can reasonably expect to happen frequently when programming in Kotlin.
+
+Reasons:
+ - maintainers need to weigh usefulness against maintenance effort. But an assertion should never be dismissed if it is reasonably likely to be useful.
+ - Having an assertion at hand for almost every use case increases developers’ trust in atrium.
+
 ### R101: Little Custom Build Logic
 *Must/shall*: shall   
 *For whom*: Library Authors 
