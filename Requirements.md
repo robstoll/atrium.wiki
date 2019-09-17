@@ -71,7 +71,7 @@ Reasons:
 *Must/shall*: must   
 *For whom*: Newcomer
 
-All assertions should have predictable behaviour. By reading source code written with atrium’s API, the average Kotlin developer who does not know atrium can understand what is being tested on what.
+All assertions should have predictable behaviour. By reading source code written with Atrium’s API, the average Kotlin developer who does not know Atrium can understand what is being tested on what.
 
 Reasons:
  - code reviews are crucial to detect errors in test logic (and thereby potentially in the tested logic)
@@ -109,6 +109,21 @@ Reasons:
 - having an overwhelming number of functions in an API makes it especially hard for newcomers to find the "tools" they need
 - using a programming API is not much different than using any other API and thus should follow insights of Usability, UX, Interaction design etc. => this might be unfamiliar to developers but makes sense => flat learning curve, more intuitive etc.
 
+### R9: One way to the goal
+*Must/shall*: must   
+*For whom*: all
+
+Similar to [R1 Separation of infix and fluent API](#r1-separation-of-infix-and-fluent-api).
+In an ideal world there would be just one way to write an assertion. Which means:
+- no negation operator
+- alias shouldn't be used in most cases 
+- shortcuts are only justified if they are used very regularly
+- shortcuts and aliases should be described accordingly in KDOC and point to the other version
+- incorporate runtime checks to catch misuses and point to the other implementaiotn
+
+Reasons:
+- the learning curve is higher as there are multiple ways of achieving the same
+- especially for newcomers it is hard to know if there is a distinction between two things if they are named differently. For instance, if one could write `Expect<Iterable<Int>>.contains.atLeast(1).butAtMost(1)...` a newcomer might be unsure if this is the same as `Expect<Iterable<Int>>.contains.exactly(1)...`
 
 
 ### R101: Little Custom Build Logic
