@@ -42,10 +42,10 @@ Reasons:
 *Must/shall*: must   
 *For whom*: all   
 
-Users should be able to replace certain parts of atrium’s implementation. In particular, the Reporter, Translation and Assertions implementation should be replaceable. When the implementation is replaced globally, there is no “dangling” entry point that would use the un-replaced functionality. For example: If the user replaces the implementation of `Expect<Any>.toBe`, there is no version of `Expect<Any>.toBe` that could be used to access the old implementation.
+Users should be able to replace certain parts of Atrium’s implementation. In particular, the Reporter, Translation and Assertions implementation should be replaceable. When the implementation is replaced globally, there is no “dangling” entry point that would use the un-replaced functionality. For example: If the user replaces the implementation of `Expect<Any>.toBe`, there is no version of `Expect<Any>.toBe` that could be used to access the old implementation.
 
 Reasons:
- - there may be implementation decisions in that make sense for the project atrium but do not suit all users
+ - there may be implementation decisions that make sense for the Atrium but do not suit all users
  - having multiple implementations of the same “thing” available can lead to subtle bugs
 
 ### R3: Combinable, Shareable Implementation Changes
@@ -83,17 +83,33 @@ Reasons:
 When possible, and to the extent possible, users should be able to understand what they need to do in order to fix an assertion failure by just reading the assertion’s failure description.
 
 Reasons:
- - the more obvious the mistake is after reading an assertion’s failure description, and the less time for manual debugging is needed, the more useful atrium becomes.
+ - the more obvious the mistake is after reading an assertion’s failure description, the less time for manual debugging is needed and ergo the more useful Atrium becomes.
 
 ### R7: Completeness
 *Must/shall*: shall   
 *For whom*: all
 
-atrium’s users should rightfully expect that atrium will offer a convenient way to specify assertions for most situations they will encounter. atrium should hence offer an assertion for anything one can reasonably expect to happen frequently when programming in Kotlin.
+Atrium’s users should expect that Atrium will offer a convenient way to specify assertions for most situations they will encounter. Atrium should hence offer an assertion function for anything one can reasonably expect to happen frequently when programming in Kotlin.
 
 Reasons:
- - maintainers need to weigh usefulness against maintenance effort. But an assertion should never be dismissed if it is reasonably likely to be useful.
- - Having an assertion at hand for almost every use case increases developers’ trust in atrium.
+ - maintainers need to weigh usefulness against maintenance effort. But an assertion function should never be dismissed if it is reasonably likely to be useful
+ - Having an assertion function at hand for almost every use case increases developers’ trust in Atrium.
+
+### R8: Minimalistic
+*Must/shall*: must   
+*For whom*: all
+
+Although Atrium shall offer 
+> anything one can reasonably expect
+
+as stated in [R7: Completeness](#r7-completness), it shall also be minimalistic in the sense of more is not better.
+This especially means, that the API should expose most frequently used functionality dominantly and less used functionality in a second step. For instance `Expect<Iterable<Int>>.contains.inOrder.only.grouped.within.inAnyOrder` is a valid use case but one which is most likely almost never used. Thus it is pushed to the `contains` API but not to the `Expect` API.
+
+Reasons:
+- having an overwhelming number of functions in an API makes it especially hard for newcomers to find the "tools" they need
+- using a programming API is not much different than using any other API and thus should follow insights of Usability, UX, Interaction design etc. => this might be unfamiliar to developers but makes sense => flat learning curve, more intuitive etc.
+
+
 
 ### R101: Little Custom Build Logic
 *Must/shall*: shall   
