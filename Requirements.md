@@ -52,10 +52,10 @@ Reasons:
 *Must/shall*: shall   
 *For whom*: Library author   
 
-It should be possible to implement and publish implementation changes (see R2) in such a way that several change modules can be combined; even if they target functionality that is implemented in the same class. This can, for example, be achieved if such modules only delegate to the currently loaded implementation instead of referencing one specific implementation.
+It should be possible for non-Atrium maintainers (third party if you like) to publish implementations which extend Atrium. They should also be able to provide alternative implementations (covered by R2) for components such as a Reporter but also for a single assertion function.
 
 Reasons:
- - Multiple users might have the same need from atrium, while we do not want to fulfil it in the main project. Users should then be able to share alternative implementations.
+ - Multiple users might have the same need from Atrium, while we as maintainers of Atrium do not want to fulfil it in Atrium itself. Users should then be able to share alternative implementations.
 
 ### R4: No Mutable State at Test Runtime
 *Must/shall*: must   
