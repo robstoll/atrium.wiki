@@ -1,0 +1,92 @@
+# Table of Content
+- [New Features](#new-features)
+  - [API](#new-features-api)
+  - [Domain/Core aka write own assertion functions](#new-features-domain-core)
+- [Fixes](#fixes)
+- [Improvements](#improvements)
+- [Breaking Changes](#breaking-changes)
+- [Deprecation](#deprecation)
+- [Migrating deprecated functionality](#migration)
+- [Sponsors](#sponsors)
+
+<a name="new-features"></a>
+# New Features
+
+<a name="new-features-api"></a> 
+## All APIs
+- none this time
+
+## api-fluent-en_GB
+- no fluent only additions this time
+
+## api-infx-en_GB
+- no infix only additions this time
+
+<a name="new-features-domain-core"></a> 
+## Logic / Core 
+- none this time
+
+<a name="fixes"></a>
+# Fixes
+- none this time
+
+<a name="improvements"></a>  
+# Improvements
+- none this time
+
+<a name="breaking-changes"></a>  
+# Breaking Changes
+*Planned* (previously deprecated or announced)
+- none this time
+
+*Unplanned*
+- none this time
+
+<a name="deprecation"></a>  
+# Deprecation
+-VarArgHelper; will be removed with 0.17.0 without replacement. Not enough value.
+
+## Breaking Changes with 0.17.0
+- we will remove domain-builders => switch to atrium-logic
+- we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
+
+TODO check which points have not been carried out with 0.16.0
+
+- we will remove all deprecated APIs (you need to migrate to api-fluent or api-infix if you want to use this version or onwards, see older release notes for migration hints and scripts).
+- we will also remove deprecated stuff on the domain/core level where they only remained due to the deprecated APIs.
+- remove AnyAssertions.toBeNullIfNullGivenElse which expects a kClass => use the one which does not
+- might be we have to break compatibility when we deprecate core-robstoll and core-robstoll-lib
+- might also be, that we have to break compatibility when we move ExpectBuilder and ExpectOptions from domain-builders to atrium-logic
+- we will break binary compatibility when we move Group from atrium-domain-builders to atrium-logic (or to the individual APIs)
+- we will break binary compatibility when we move VarArgHelper from atrium-domain-builders to atrium-logic
+- we might skip the process of deprecating stuff on the logic level. We will rename ...Assertions to ...Expectations
+- we will rename files on the API level which is a binary break
+- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.16.0
+- we will drop support for Java 9 and 10 (we will build 0.16.0 with jdk11) => update to jdk 11 or stick with jdk8
+- we will no longer check if compatible with jdk 12 or 13 => use jdk11 (or jdk14 but we will move to jdk15 as soon as jacoco supports it)
+
+## Breaking Changes with 1.0.0
+See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
+
+<a name="migration"></a>
+# Migrating deprecated functionality
+
+The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
+```
+find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
+-pe 's/import ch.tutteli.atrium.api.fluetn.en_GB.toBe/import ch.tutteli.atrium.api.fluent.en_GB.toEqual/g;' 
+```
+
+Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
+
+# Sponsors
+
+We would like to thank [Tegonal GmbH](https://www.tegonal.com) for sponsoring Support and PR-Review time.
+
+*Are you are using Atrium at work?* 
+
+Please consider to support the project as well by:
+- sponsoring [robstoll](https://github.com/sponsors/robstoll) (Author and main contributor)
+- share your assertion functions with others
+- report bugs
+- provide feedback in case you miss a feature
