@@ -43,11 +43,15 @@
 - removed other deprecated modules
 
 *Unplanned*
-- cleaned up stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
+- removed stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
+- made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
 
 <a name="deprecation"></a>  
 # Deprecation
--VarArgHelper; will be removed with 0.17.0 without replacement. Not enough value.
+- VarArgHelper; will be removed with 0.17.0 without replacement. Not enough value.
+- evalonce; will be removed with 0.17.0 without replacement.
+- SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
+- AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
 
 ## Breaking Changes with 0.17.0
 - we will remove domain-builders => switch to atrium-logic
