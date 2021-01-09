@@ -37,10 +37,13 @@
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- none this time
+- removed deprecated APIS and bundles
+- removed deprecated functions in domain-api, domain-robstoll, domain-robstoll-lib and domain-builders
+- removed deprecated atrium-spec
+- removed other deprecated modules
 
 *Unplanned*
-- none this time
+- cleaned up stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
 
 <a name="deprecation"></a>  
 # Deprecation
