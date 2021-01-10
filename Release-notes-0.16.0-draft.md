@@ -41,6 +41,7 @@
 - removed deprecated functions in domain-api, domain-robstoll, domain-robstoll-lib and domain-builders
 - removed deprecated atrium-spec
 - removed other deprecated modules
+- removed AssertionHolder -> changed DelegatingExpect accordingly, expects now an AssertionContainer
 
 *Unplanned*
 - removed stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
