@@ -22,30 +22,41 @@
 ## api-infx-en_GB
 - no infix only additions this time
 
-<a name="new-features-domain-core"></a> 
+<a name="new-features-logic-core"></a> 
 ## Logic / Core 
 - none this time
 
 <a name="fixes"></a>
 # Fixes
-- none this time
+- #771 contains all no longer working in infix 
+- #777 containsNoDuplicate reports `has duplicates` => reports now `has not: duplicate elements`
 
 <a name="improvements"></a>  
 # Improvements
-- none this time
+- #677 add samples for iteratorAssertions of api-infix => thanks to @lilimapradhan9 
+- #678 add samples for listAssertions of api-infix => thanks to @lilimapradhan9 
+- #741 Improve the Documentation for `because` => thanks to @jGleitz
+- #742 Remove ‘@throws AssertionError’ KDoc from Assertion Functions  => thanks to @jGleitz
+- #756 create PR with generated README examples on master if necessary 
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
+
+see #755
 - removed deprecated APIS and bundles
 - removed deprecated functions in domain-api, domain-robstoll, domain-robstoll-lib and domain-builders
 - removed deprecated atrium-spec
 - removed other deprecated modules
+
+moreover:
+- #773 do no longer build against jdk 9 we drop support for it
 - removed AssertionHolder -> changed DelegatingExpect accordingly, expects now an AssertionContainer
 
 *Unplanned*
 - removed stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
 - made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
+- removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -53,6 +64,9 @@
 - evalonce; will be removed with 0.17.0 without replacement.
 - SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
 - AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
+
+- basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
+  - deprecated correspondingly all translation enum entries which did not follow this convention
 
 ## Breaking Changes with 0.17.0
 - we will remove domain-builders => switch to atrium-logic
