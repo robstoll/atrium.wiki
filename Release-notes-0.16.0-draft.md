@@ -61,7 +61,7 @@ moreover:
 
 <a name="deprecation"></a>  
 # Deprecation
-- VarArgHelper; will be removed with 0.17.0 without replacement. Not enough value.
+- VarArgHelper; will be removed with 0.17.0 => use VarArgHelper from logic
 - evalonce; will be removed with 0.17.0 without replacement.
 - SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
 - AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
