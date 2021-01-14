@@ -57,6 +57,7 @@ moreover:
 - removed stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
 - made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
 - removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
+- made constructor of ArgumentMapperBuilder internal => use mapArguments instead
 
 <a name="deprecation"></a>  
 # Deprecation
