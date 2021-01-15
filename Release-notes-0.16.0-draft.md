@@ -58,6 +58,7 @@ moreover:
 - made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
 - removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
 - made constructor of ArgumentMapperBuilder internal => use mapArguments instead
+- parameter objects extending Group from domain-builders now extend Group from builders => binary backward compatibility break - most likely you will not notice anything. If you should have used own types extending Group, then switch to atrium-logic as well.
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -98,7 +99,8 @@ The following command is carrying out some search & replace so that you don't ne
 ```
 find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.fluetn.en_GB.toBe/import ch.tutteli.atrium.api.fluent.en_GB.toEqual/g;' \ 
--pe 's/import ch.tutteli.atrium.domain.builders.utils.VarArgHelper/import ch.tutteli.atrium.logic.utils.VarArgHelper/g;' \
+-pe 's/import ch.tutteli.atrium.domain.builders.utils/import ch.tutteli.atrium.logic.utils/g;' \
+
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
