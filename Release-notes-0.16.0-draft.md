@@ -38,6 +38,7 @@
 - #741 Improve the Documentation for `because` => thanks to @jGleitz
 - #742 Remove ‘@throws AssertionError’ KDoc from Assertion Functions  => thanks to @jGleitz
 - #756 create PR with generated README examples on master if necessary 
+- #746 Change Wording from ‘Assertion’ to ‘Expectation’ => thanks to @jGleitz for the idea and part of the work
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
