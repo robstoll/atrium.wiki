@@ -53,6 +53,7 @@ see #755
 moreover:
 - #773 do no longer build against jdk 9 we drop support for it
 - removed AssertionHolder -> changed DelegatingExpect accordingly, expects now an AssertionContainer
+- removed DescriptionMapAssertion
 
 *Unplanned*
 - removed stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
