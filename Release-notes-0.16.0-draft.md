@@ -62,6 +62,7 @@ moreover:
 - made constructor of ArgumentMapperBuilder internal => use mapArguments instead
 - parameter objects extending Group from domain-builders now extend Group from builders => binary backward compatibility break - most likely you will not notice anything. If you should have used own types extending Group, then switch to atrium-logic as well.
 
+
 <a name="deprecation"></a>  
 # Deprecation
 - VarArgHelper, Group, and helper functions in package ch.tutteli.atrium.domain.builders.utils; they will all be removed with 0.17.0 => use the equivalent from atrium-logic (search & replace import)
