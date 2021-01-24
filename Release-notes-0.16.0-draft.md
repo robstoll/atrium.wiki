@@ -69,6 +69,7 @@ moreover:
 - evalonce; will be removed with 0.17.0 without replacement.
 - SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
 - AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
+- FeatureExpectOptionsChooser from atrium-core => use the one from atriu-logic isntead
 
 - basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
   - deprecated correspondingly all translation enum entries which did not follow this convention
