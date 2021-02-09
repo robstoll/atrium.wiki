@@ -51,16 +51,17 @@ see #755
 - removed other deprecated modules
 
 moreover:
-- #773 do no longer build against jdk 9 we drop support for it
+- #773 we do no longer build against jdk 9, jdk10, jdk12, jdk13 or in other words we drop support for those versions => update to jdk 11 or stick with jdk8
 - removed AssertionHolder -> changed DelegatingExpect accordingly, expects now an AssertionContainer
 - removed DescriptionMapAssertion
+- parameter objects extending Group from domain-builders now extend Group from builders => binary backward compatibility break - most likely you will not notice anything. If you should have used own types extending Group, then switch to atrium-logic as well.
 
 *Unplanned*
 - removed stuff in core as well, which was already deprecated and only used by the above deprecated functionality. This was not announced prior but we doubt that someone will be affected.
 - made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
 - removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
 - made constructor of ArgumentMapperBuilder internal => use mapArguments instead
-- parameter objects extending Group from domain-builders now extend Group from builders => binary backward compatibility break - most likely you will not notice anything. If you should have used own types extending Group, then switch to atrium-logic as well.
+
 
 
 <a name="deprecation"></a>  
@@ -75,20 +76,25 @@ moreover:
   - deprecated correspondingly all translation enum entries which did not follow this convention
 
 ## Breaking Changes with 0.17.0
+- we will remove MethodCallFormatter.format use formatCall
 - we will remove domain-builders => switch to atrium-logic
 - we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
-- we will remove MethodCallFormatter.format use formatCall
+- we will remove core-robstoll => create components via ComponentFactoryContainer (still experimental currently)
+- we will remove core-robstoll-lib => implementation is now part of core
+- not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer split into api and implementation)
+
+TODO check if we really carried out the follwoing
+- we will remove all deprecated ...Assertions as well as other deprecating stuff on the logic level.
+
 
 TODO check which points have not been carried out with 0.16.0
 
-- we will remove all deprecated APIs (you need to migrate to api-fluent or api-infix if you want to use this version or onwards, see older release notes for migration hints and scripts).
-- we will also remove deprecated stuff on the domain/core level where they only remained due to the deprecated APIs.
+
 - remove AnyAssertions.toBeNullIfNullGivenElse which expects a kClass => use the one which does not
 - might be we have to break compatibility when we deprecate core-robstoll and core-robstoll-lib
 - might also be, that we have to break compatibility when we move ExpectBuilder and ExpectOptions from domain-builders to atrium-logic
-- we will break binary compatibility when we move Group from atrium-domain-builders to atrium-logic (or to the individual APIs)
-- we will break binary compatibility when we move VarArgHelper from atrium-domain-builders to atrium-logic
-- we might skip the process of deprecating stuff on the logic level. We will rename ...Assertions to ...Expectations
+- parameter objects extending Group from domain-builders now extend Group from builders => binary backward compatibility break - most likely you will not notice anything. If you should have used own types extending Group, then switch to atrium-logic as well.
+
 - we will rename files on the API level which is a binary break
 - might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.16.0
 - we will drop support for Java 9 and 10 (we will build 0.16.0 with jdk11) => update to jdk 11 or stick with jdk8
