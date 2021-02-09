@@ -77,6 +77,7 @@ moreover:
 ## Breaking Changes with 0.17.0
 - we will remove domain-builders => switch to atrium-logic
 - we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
+- we will remove MethodCallFormatter.format use formatCall
 
 TODO check which points have not been carried out with 0.16.0
 
