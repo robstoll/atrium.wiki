@@ -122,6 +122,6 @@ We would like to thank [Tegonal GmbH](https://www.tegonal.com) for sponsoring Su
 
 Please consider to support the project as well by:
 - sponsoring [robstoll](https://github.com/sponsors/robstoll) (Author and main contributor)
-- share your assertion functions with others
+- share your expectation functions with others
 - report bugs
 - provide feedback in case you miss a feature
