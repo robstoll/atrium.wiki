@@ -70,13 +70,18 @@ moreover:
 - evalOnce; will be removed with 0.17.0 without replacement.
 - SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
 - AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
-- FeatureExpectOptionsChooser from atrium-core => use the one from atriu-logic isntead
+- FeatureExpectOptionsChooser from atrium-core => use the one from atrium-logic instead
+- Reporter.atriumErrorAdjuster; will be removed with 0.17.0 => use ComponentFactoryContainer instead
+- MethodCallFormatter.format; will be removed with 0.17.0 => use formatCall
+- Feature.description and FeatureWithCreator.description in api-infix; will be removed with 0.17.0 => use descriptionProvider instead
 
 - basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
   - deprecated correspondingly all translation enum entries which did not follow this convention
 
 ## Breaking Changes with 0.17.0
-- we will remove MethodCallFormatter.format use formatCall
+- we will removeReporter.atriumErrorAdjuster => use ComponentFactoryContainer instead
+- we will remove MethodCallFormatter.format => use formatCall
+- we will remove Feature.description and FeatureWithCreator.description in api-infix => use descriptionProvider instead
 - we will remove domain-builders => switch to atrium-logic
 - we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
 - we will remove core-robstoll => create components via ComponentFactoryContainer (still experimental currently)
