@@ -136,6 +136,7 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
 
+<a name="sponsors"></a> 
 # Sponsors
 
 We would like to thank [Tegonal GmbH](https://www.tegonal.com) for sponsoring Support and PR-Review time.
