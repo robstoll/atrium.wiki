@@ -4,8 +4,8 @@
   - [Domain/Core aka write own assertion functions](#new-features-domain-core)
 - [Fixes](#fixes)
 - [Improvements](#improvements)
-- [Breaking Changes](#breaking-changes)
 - [Deprecation](#deprecation)
+- [Breaking Changes](#breaking-changes)
 - [Migrating deprecated functionality](#migration)
 - [Sponsors](#sponsors)
 
@@ -46,6 +46,29 @@
 - #806 filter out io.kotest runner from RemoveRunnerAtriumError => thanks to @mai2412 for the implementation
 - #803 don't depend on jcenter 
 
+<a name="deprecation"></a>  
+# Deprecation
+- VarArgHelper, Group, and helper functions in package ch.tutteli.atrium.domain.builders.utils; they will all be removed with 0.17.0 => use the equivalent from atrium-logic (search & replace import)
+- moved PleaseUseReplacementException from domain-builders to core
+- evalOnce; will be removed with 0.17.0 without replacement.
+- SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
+- AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
+- AssertionContainer.collectForDifferentSubject => use collectBasedOnDifferentSubject
+- FeatureExpectOptionsChooser from atrium-core => use the one from atrium-logic instead
+- Reporter.atriumErrorAdjuster; will be removed with 0.17.0 => use ComponentFactoryContainer instead
+- MethodCallFormatter.format; will be removed with 0.17.0 => use formatCall
+- Feature.description and FeatureWithCreator.description in api-infix; will be removed with 0.17.0 => use descriptionProvider instead
+- ReporterFactory and reporter => use ComponentFactoryContainer instead
+- ReporterBuilder including all steps => use ComponentFactoryContainer instead
+- ExpectBuilder including all steps => use RootExpectBuilder from atrium-logic
+
+TODO check if we really did this
+- basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
+  - deprecated correspondingly all translation enum entries which did not follow this convention
+ 
+## Deprecations with 0.17.0
+We will make a major refactoring on core and logic level where we will replace Assertion with Proof and along with it rename many types incorporating Assertion in its name. This should not affect most Atrium users. It will affect you in case you make use of some of those types. For instance, if you use AssertionContainer. Migration steps/pointers will as always be provided in the release notes.
+
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
@@ -68,23 +91,6 @@ moreover:
 - removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
 - made constructor of ArgumentMapperBuilder internal => use mapArguments instead
 
-<a name="deprecation"></a>  
-# Deprecation
-- VarArgHelper, Group, and helper functions in package ch.tutteli.atrium.domain.builders.utils; they will all be removed with 0.17.0 => use the equivalent from atrium-logic (search & replace import)
-- moved PleaseUseReplacementException from domain-builders to core
-- evalOnce; will be removed with 0.17.0 without replacement.
-- SubjectProvider; will be removed with 0.17.0 without replacement. => use Expect on the API level and AssertionContainer on the logic level
-- AssertionBuilder.createDescriptive => use _logic.createDescriptiveAssertion instead
-- FeatureExpectOptionsChooser from atrium-core => use the one from atrium-logic instead
-- Reporter.atriumErrorAdjuster; will be removed with 0.17.0 => use ComponentFactoryContainer instead
-- MethodCallFormatter.format; will be removed with 0.17.0 => use formatCall
-- Feature.description and FeatureWithCreator.description in api-infix; will be removed with 0.17.0 => use descriptionProvider instead
-- we will remove AssertionContainer.collectForDifferentSubject => use collectBasedOnDifferentSubject
-
-TODO check if we really did this
-- basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
-  - deprecated correspondingly all translation enum entries which did not follow this convention
-
 
 ## Breaking Changes with 0.17.0
 First of all, see deprecation above which will be removed with 0.17.0, some of them are breaking as well
@@ -99,6 +105,9 @@ First of all, see deprecation above which will be removed with 0.17.0, some of t
 - we will remove core-robstoll-lib => implementation is now part of core
 - not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer splitc ore into api and implementation)
 - might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.17.0
+
+Moreover:
+- 
 
 
 TODO check if we really carried out the following
