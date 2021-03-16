@@ -93,7 +93,7 @@ First of all, see deprecations above which will be removed with 0.17.0, some of 
 - we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
 - we will remove core-robstoll => create components via ComponentFactoryContainer (still experimental currently)
 - we will remove core-robstoll-lib => implementation is now part of core
-- not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer split into api and implementation)
+- not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer splitc ore into api and implementation)
 
 TODO check if we really carried out the follwoing
 - we will remove all deprecated ...Assertions as well as other deprecating stuff on the logic level.
