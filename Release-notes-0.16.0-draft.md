@@ -14,7 +14,8 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- none this time
+- #765 Path.isSymbolicLink => thanks to @fimbulwint for the implementation
+- #766 Path.isEmptyDirectory => thanks to @mai2412 for the implementation
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -35,10 +36,13 @@
 # Improvements
 - #677 add samples for iteratorAssertions of api-infix => thanks to @lilimapradhan9 
 - #678 add samples for listAssertions of api-infix => thanks to @lilimapradhan9 
+- #676 add samples for comparableAssertions of api-infix => thanks to @mai2412
 - #741 Improve the Documentation for `because` => thanks to @jGleitz
 - #742 Remove ‘@throws AssertionError’ KDoc from Assertion Functions  => thanks to @jGleitz
 - #756 create PR with generated README examples on master if necessary 
 - #746 Change Wording from ‘Assertion’ to ‘Expectation’ => thanks to @jGleitz for the idea and part of the work
+- #806 filter out io.kotest runner from RemoveRunnerAtriumError => thanks to @mai2412 for the implementation
+- #803 don't depend on jcenter 
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
@@ -61,8 +65,6 @@ moreover:
 - made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
 - removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
 - made constructor of ArgumentMapperBuilder internal => use mapArguments instead
-
-
 
 <a name="deprecation"></a>  
 # Deprecation
