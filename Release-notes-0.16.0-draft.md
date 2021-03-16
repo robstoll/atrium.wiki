@@ -25,7 +25,9 @@
 
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
-- none this time
+- #586 refactor core, don't use ServiceLoader
+  - introduced experimental ComponentFactoryContainer which replaces the current ServiceLoader approach
+  - moved most functionality from core-robstoll-lib to atrium-api-core (though in impl packages and not exposed via module-info, create an issue if you have the need to use an implementation directly)
 
 <a name="fixes"></a>
 # Fixes
