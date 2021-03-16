@@ -79,38 +79,37 @@ moreover:
 - Reporter.atriumErrorAdjuster; will be removed with 0.17.0 => use ComponentFactoryContainer instead
 - MethodCallFormatter.format; will be removed with 0.17.0 => use formatCall
 - Feature.description and FeatureWithCreator.description in api-infix; will be removed with 0.17.0 => use descriptionProvider instead
+- we will remove AssertionContainer.collectForDifferentSubject => use collectBasedOnDifferentSubject
+
+TODO check if we really did this
 - basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
   - deprecated correspondingly all translation enum entries which did not follow this convention
 
+
 ## Breaking Changes with 0.17.0
-First of all, see deprecations above which will be removed with 0.17.0, some of them are breaking as well
+First of all, see deprecation above which will be removed with 0.17.0, some of them are breaking as well
 
 - we will remove RawString => switch to Text
 - we will remove StringBasedRawString => switch to Text
-- we will remove Untranslatable.cosntructor which expect CharSequence and a lambda => use the primary constructor which expects a string
-- we will removeReporter.atriumErrorAdjuster => use ComponentFactoryContainer instead
-- we will remove MethodCallFormatter.format => use formatCall
+- we will remove Untranslatable.constructor which expect CharSequence and a lambda => use the primary constructor which expects a string
 - we will remove Feature.description and FeatureWithCreator.description in api-infix => use descriptionProvider instead
 - we will remove domain-builders => switch to atrium-logic
 - we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
 - we will remove core-robstoll => create components via ComponentFactoryContainer (still experimental currently)
 - we will remove core-robstoll-lib => implementation is now part of core
 - not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer splitc ore into api and implementation)
+- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.17.0
 
-TODO check if we really carried out the follwoing
+
+TODO check if we really carried out the following
 - we will remove all deprecated ...Assertions as well as other deprecating stuff on the logic level.
 
 
 TODO check which points have not been carried out with 0.16.0
 
 
-- remove AnyAssertions.toBeNullIfNullGivenElse which expects a kClass => use the one which does not
-- might be we have to break compatibility when we deprecate core-robstoll and core-robstoll-lib
-- might also be, that we have to break compatibility when we move ExpectBuilder and ExpectOptions from domain-builders to atrium-logic
-- parameter objects extending Group from domain-builders now extend Group from builders => binary backward compatibility break - most likely you will not notice anything. If you should have used own types extending Group, then switch to atrium-logic as well.
-
 - we will rename files on the API level which is a binary break
-- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.16.0
+
 
 ## Breaking Changes with 1.0.0
 See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
