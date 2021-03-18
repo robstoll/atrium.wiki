@@ -93,7 +93,8 @@ moreover:
 - made BasicAssertionGroup, ExplanatoryAssertionGroup, InvisibleAssertionGroup, BasicExplanatoryAssertion, BasicDescriptiveAssertion and EmptyNameAndRepresentationAssertionGroup internal
 - removed deprecated translations which were scheduled to be removed with 1.0.0, we kept them long enough. 
 - made constructor of ArgumentMapperBuilder internal => use mapArguments instead
-
+- moved MetaFeature to atrium-logic and MetaFeatureOption to the APIs, this is a binary backward compatible break only => please re-compile.
+ 
 
 ## Breaking Changes with 0.17.0
 First of all, see deprecation above which will be removed with 0.17.0, some of them are breaking as well
