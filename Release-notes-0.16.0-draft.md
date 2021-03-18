@@ -61,6 +61,9 @@
 - ReporterFactory and reporter => use ComponentFactoryContainer instead
 - ReporterBuilder including all steps => use ComponentFactoryContainer instead
 - ExpectBuilder including all steps => use RootExpectBuilder from atrium-logic
+- MetaFeature; will be removed with 0.17.0 => use MetaFeature from atrium-logic
+- MetaFeatureBuilder; will be removed with 0.17.0 without replacement
+- MetaFeatureOption; will be removed with 0.17.0 => use MetaFeatureOption from the API
 
 TODO check if we really did this
 - basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
