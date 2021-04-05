@@ -43,7 +43,15 @@ TODO check if we really did this
   - deprecated correspondingly all translation enum entries which did not follow this convention
  
 ## Deprecations with 0.18.0
-We will make a major refactoring on core and logic level where we will replace Assertion with Proof and along with it rename many types incorporating Assertion in its name or in its package's name. This should not affect most Atrium users. It will affect you if you created own assertion function based on `assertionBuilder` or other types which are defined in core or logic. Migration steps/pointers will be provided in the release notes as usual.
+We will make a major refactoring on core and logic level where we will:
+- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name. 
+- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected
+
+Those changes should not affect most Atrium users. It will affect you if you:
+- created own assertion function based on `assertionBuilder` or other types which are defined in core or logic. 
+- use an own assertion verb
+
+Migration steps/pointers will be provided in the release notes as usual.
 
 
 <a name="breaking-changes"></a>  
