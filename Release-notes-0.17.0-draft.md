@@ -57,7 +57,8 @@ Migration steps/pointers will be provided in the release notes as usual.
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- none this time
+- removed deprecated modules: atrium-core-robstoll, atrium-core-robstoll-lib, atrium-domain-builders (including ExpectBuilder) -- see https://github.com/robstoll/atrium/pull/856
+- removed deprecated functions/types which were scheduled to be removed with 0.17.0, i.a. ReporterFactory, RawString, collectForDifferentSubject -- see https://github.com/robstoll/atrium/pull/858 and https://github.com/robstoll/atrium/pull/859
 
 *Unplanned*
 - none this time 
@@ -66,19 +67,12 @@ Migration steps/pointers will be provided in the release notes as usual.
 First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
 
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
+- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.18.0
 
 TODO: Check below we should have removed them already in 0.17.0
 
-- we will remove RawString => switch to Text
-- we will remove StringBasedRawString => switch to Text
-- we will remove Untranslatable.constructor which expect CharSequence and a lambda => use the primary constructor which expects a string
-- we will remove Feature.description and FeatureWithCreator.description in api-infix => use descriptionProvider instead
-- we will remove domain-builders => switch to atrium-logic
-- we will remove domain-robstoll and domain-robstoll-lib => switch to atrium-logic
-- we will remove core-robstoll => create components via ComponentFactoryContainer (still experimental currently)
-- we will remove core-robstoll-lib => implementation is now part of core
 - not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer splitc ore into api and implementation)
-- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.17.0
+
 
 Moreover:
 - 
