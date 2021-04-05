@@ -43,7 +43,8 @@ TODO check if we really did this
   - deprecated correspondingly all translation enum entries which did not follow this convention
  
 ## Deprecations with 0.18.0
-We will make a major refactoring on core and logic level where we will replace Assertion with Proof and along with it rename many types incorporating Assertion in its name. This should not affect most Atrium users. It will affect you in case you make use of some of those types. For instance, if you use AssertionContainer. Migration steps/pointers will be provided in the release notes as usual.
+We will make a major refactoring on core and logic level where we will replace Assertion with Proof and along with it rename many types incorporating Assertion in its name or in its package's name. This should not affect most Atrium users. It will affect you if you created own assertion function based on `assertionBuilder` or other types which are defined in core or logic. Migration steps/pointers will be provided in the release notes as usual.
+
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
@@ -55,6 +56,10 @@ We will make a major refactoring on core and logic level where we will replace A
 
 ## Breaking Changes with 0.18.0
 First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
+
+- BulletPointProvider will most likely use a BulletPointIdentifier from a different package
+
+TODO: Check below we should have removed them already in 0.17.0
 
 - we will remove RawString => switch to Text
 - we will remove StringBasedRawString => switch to Text
