@@ -1,7 +1,7 @@
 # Table of Content
 - [New Features](#new-features)
   - [API](#new-features-api)
-  - [Domain/Core aka write own assertion functions](#new-features-domain-core)
+  - [Logic/Core aka write own assertion functions](#new-features-logic-core)
 - [Fixes](#fixes)
 - [Improvements](#improvements)
 - [Deprecation](#deprecation)
