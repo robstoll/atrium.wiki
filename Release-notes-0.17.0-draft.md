@@ -66,12 +66,13 @@ Migration steps/pointers will be provided in the release notes as usual.
 ## Breaking Changes with 0.18.0
 First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
 
+- we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
 - might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.18.0
 
 TODO: Check below we should have removed them already in 0.17.0
 
-- not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer splitc ore into api and implementation)
+- not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer split core into api and implementation)
 
 
 Moreover:
