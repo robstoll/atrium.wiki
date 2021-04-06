@@ -59,6 +59,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 *Planned* (previously deprecated or announced)
 - removed deprecated modules: atrium-core-robstoll, atrium-core-robstoll-lib, atrium-domain-builders (including ExpectBuilder) -- see https://github.com/robstoll/atrium/pull/856
 - removed deprecated functions/types which were scheduled to be removed with 0.17.0, i.a. ReporterFactory, RawString, collectForDifferentSubject -- see https://github.com/robstoll/atrium/pull/858 and https://github.com/robstoll/atrium/pull/859
+- not really a breaking change but just as info, we renamed core-api to core (as we no longer split core into api and implementation)
 
 *Unplanned*
 - none this time 
@@ -72,7 +73,7 @@ First of all, see deprecation above which will be removed with 0.18.0, some of t
 
 TODO: Check below we should have removed them already in 0.17.0
 
-- not really a breaking change but just as info, we will most likely rename core-api to core (as we no longer split core into api and implementation)
+
 
 
 Moreover:
