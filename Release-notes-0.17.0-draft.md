@@ -99,8 +99,21 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
 ```
 find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
--pe 's/import ch.tutteli.atrium.api.fluetn.en_GB.toBe/import ch.tutteli.atrium.api.fluent.en_GB.toEqual/g;' \ 
-
+find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.toBe/import ch.tutteli.atrium.api.fluent.en_GB.toEqual/g;' \
+-pe 's/([. ]toBe([\( ])/$1toEqual$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.notToBe/import ch.tutteli.atrium.api.fluent.en_GB.notToEqual/g;' \
+-pe 's/([. ])notToBe([\( ])/$1notToEqual$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isSameAs/import ch.tutteli.atrium.api.fluent.en_GB.toBeTheInstance/g;' \
+-pe 's/([. ])isSameAs([\( ])/$1toBeTheInstance$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotSameAs/import ch.tutteli.atrium.api.fluent.en_GB.notToBeTheInstance/g;' \
+-pe 's/([. ])isNotSameAs([\( ])/$1notToBeTheInstance$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isA/import ch.tutteli.atrium.api.fluent.en_GB.toBeA/g;' \
+-pe 's/([. ])isA</$1toBeA</g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNoneOf/import ch.tutteli.atrium.api.fluent.en_GB.notToBeOneOf/g;' \
+-pe 's/([. ])isNoneOf[\( ])/$1notToBeOneOf$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotIn/import ch.tutteli.atrium.api.fluent.en_GB.notToBeIn/g;' \
+-pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
