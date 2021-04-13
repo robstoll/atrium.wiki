@@ -108,8 +108,8 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])isSameAs([\( ])/$1toBeTheInstance$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotSameAs/import ch.tutteli.atrium.api.fluent.en_GB.notToBeTheInstance/g;' \
 -pe 's/([. ])isNotSameAs([\( ])/$1notToBeTheInstance$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isA/import ch.tutteli.atrium.api.fluent.en_GB.toBeA/g;' \
--pe 's/([. ])isA</$1toBeA</g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isA/import ch.tutteli.atrium.api.fluent.en_GB.toBeAnInstanceOf/g;' \
+-pe 's/([. ])isA</$toBeAnInstanceOf</g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNoneOf/import ch.tutteli.atrium.api.fluent.en_GB.notToBeOneOf/g;' \
 -pe 's/([. ])isNoneOf[\( ])/$1notToBeOneOf$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotIn/import ch.tutteli.atrium.api.fluent.en_GB.notToBeIn/g;' \
