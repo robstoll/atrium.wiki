@@ -1,7 +1,7 @@
 # Table of Content
 - [New Features](#new-features)
   - [API](#new-features-api)
-  - [Logic/Core aka write own assertion functions](#new-features-logic-core)
+  - [Logic/Core aka write own expectation functions](#new-features-logic-core)
 - [Fixes](#fixes)
 - [Improvements](#improvements)
 - [Deprecation](#deprecation)
@@ -39,7 +39,7 @@
 
 
 TODO check if we really did this
-- basically all assertion functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
+- basically all expectation functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
   - deprecated correspondingly all translation enum entries which did not follow this convention
  
 ## Deprecations with 0.18.0
@@ -49,7 +49,7 @@ We will make a major refactoring on core and logic level where we will:
 
 Those changes should not affect most Atrium users. It will affect you if you:
 - created own assertion function based on `assertionBuilder` or other types which are defined in core or logic. 
-- use an own assertion verb
+- use an own expectation verb
 
 Migration steps/pointers will be provided in the release notes as usual.
 
