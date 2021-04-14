@@ -99,7 +99,8 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
 ```
 find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
-find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
+-pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)/import ch.tutteli.atrium.api.verbs.expect/g;' \
+-pe 's/(assert|assertThat)\(/expect\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.toBe/import ch.tutteli.atrium.api.fluent.en_GB.toEqual/g;' \
 -pe 's/([. ]toBe([\( ])/$1toEqual$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.notToBe/import ch.tutteli.atrium.api.fluent.en_GB.notToEqual/g;' \
@@ -114,8 +115,12 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])isNoneOf[\( ])/$1notToBeOneOf$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotIn/import ch.tutteli.atrium.api.fluent.en_GB.notToBeIn/g;' \
 -pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
--pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)/import ch.tutteli.atrium.api.verbs.expect/g;' \
--pe 's/(assert|assertThat)\(/expect\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.containsNot/import ch.tutteli.atrium.api.fluent.en_GB.notToContain/g;' \
+-pe 's/([. ])containsNot[\( ])/$notToContain$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.contains/import ch.tutteli.atrium.api.fluent.en_GB.toContain/g;' \
+-pe 's/([. ])contains[\( ])/$toContain$2/g;' \
+
+
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
