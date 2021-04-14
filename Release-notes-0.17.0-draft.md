@@ -114,6 +114,8 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])isNoneOf[\( ])/$1notToBeOneOf$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotIn/import ch.tutteli.atrium.api.fluent.en_GB.notToBeIn/g;' \
 -pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)/import ch.tutteli.atrium.api.verbs.expect/g;' \
+-pe 's/(assert|assertThat)\(/expect\(/g;' \
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
