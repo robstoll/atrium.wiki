@@ -101,23 +101,23 @@ The following command is carrying out some search & replace so that you don't ne
 find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)/import ch.tutteli.atrium.api.verbs.expect/g;' \
 -pe 's/(assert|assertThat)\(/expect\(/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.toBe/import ch.tutteli.atrium.api.fluent.en_GB.toEqual/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.toBe/import ch.tutteli.atrium.api.$1.en_GB.toEqual/g;' \
 -pe 's/([. ]toBe([\( ])/$1toEqual$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.notToBe/import ch.tutteli.atrium.api.fluent.en_GB.notToEqual/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.notToBe/import ch.tutteli.atrium.api.$1.en_GB.notToEqual/g;' \
 -pe 's/([. ])notToBe([\( ])/$1notToEqual$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isSameAs/import ch.tutteli.atrium.api.fluent.en_GB.toBeTheInstance/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isSameAs/import ch.tutteli.atrium.api.$1.en_GB.toBeTheInstance/g;' \
 -pe 's/([. ])isSameAs([\( ])/$1toBeTheInstance$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotSameAs/import ch.tutteli.atrium.api.fluent.en_GB.notToBeTheInstance/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotSameAs/import ch.tutteli.atrium.api.$1.en_GB.notToBeTheInstance/g;' \
 -pe 's/([. ])isNotSameAs([\( ])/$1notToBeTheInstance$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isA/import ch.tutteli.atrium.api.fluent.en_GB.toBeAnInstanceOf/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isA/import ch.tutteli.atrium.api.$1.en_GB.toBeAnInstanceOf/g;' \
 -pe 's/([. ])isA</$toBeAnInstanceOf</g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNoneOf/import ch.tutteli.atrium.api.fluent.en_GB.notToBeOneOf/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNoneOf/import ch.tutteli.atrium.api.$1.en_GB.notToBeOneOf/g;' \
 -pe 's/([. ])isNoneOf[\( ])/$1notToBeOneOf$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotIn/import ch.tutteli.atrium.api.fluent.en_GB.notToBeIn/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotIn/import ch.tutteli.atrium.api.$1.en_GB.notToBeIn/g;' \
 -pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.containsNot/import ch.tutteli.atrium.api.fluent.en_GB.notToContain/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNot/import ch.tutteli.atrium.api.$1.en_GB.notToContain/g;' \
 -pe 's/([. ])containsNot[\( ])/$notToContain$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.contains/import ch.tutteli.atrium.api.fluent.en_GB.toContain/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.contains/import ch.tutteli.atrium.api.$1.en_GB.toContain/g;' \
 -pe 's/([. ])contains[\( ])/$toContain$2/g;' \
 
 
