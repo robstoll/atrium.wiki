@@ -116,9 +116,9 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotIn/import ch.tutteli.atrium.api.fluent.en_GB.notToBeIn/g;' \
 -pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.containsNot/import ch.tutteli.atrium.api.fluent.en_GB.notToContain/g;' \
--pe 's/([. ])containsNot[\( ])/$contains$2/g;' \
+-pe 's/([. ])containsNot[\( ])/$notToContain$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.contains/import ch.tutteli.atrium.api.fluent.en_GB.toContain/g;' \
--pe 's/([. ])contains[\( ])/$contains$2/g;' \
+-pe 's/([. ])contains[\( ])/$toContain$2/g;' \
 
 
 ```
