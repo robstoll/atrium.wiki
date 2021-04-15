@@ -117,9 +117,18 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNot/import ch.tutteli.atrium.api.$1.en_GB.notToContain/g;' \
 -pe 's/([. ])containsNot[\( ])/$notToContain$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsRegex/import ch.tutteli.atrium.api.$1.en_GB.toContainRegex/g;' \
+-pe 's/([. ])containsRegex[\( ])/$toContainRegex$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.contains/import ch.tutteli.atrium.api.$1.en_GB.toContain/g;' \
 -pe 's/([. ])contains[\( ])/$toContain$2/g;' \
-
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.startsWith/import ch.tutteli.atrium.api.$1.en_GB.toStartWith/g;' \
+-pe 's/([. ])startsWith[\( ])/$toStartWith$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.startsNotWith/import ch.tutteli.atrium.api.$1.en_GB.notToStartWith/g;' \
+-pe 's/([. ])startsNotWith[\( ])/$notToStartWith$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsWith/import ch.tutteli.atrium.api.$1.en_GB.toEndWith/g;' \
+-pe 's/([. ])endsWith[\( ])/$toEndWith$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsNotWith/import ch.tutteli.atrium.api.$1.en_GB.notToEndWith/g;' \
+-pe 's/([. ])endsNotWith[\( ])/$notToEndWith$2/g;' \
 
 ```
 
