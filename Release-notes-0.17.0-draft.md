@@ -129,6 +129,16 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])endsWith[\( ])/$toEndWith$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsNotWith/import ch.tutteli.atrium.api.$1.en_GB.notToEndWith/g;' \
 -pe 's/([. ])endsNotWith[\( ])/$notToEndWith$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isEmpty/import ch.tutteli.atrium.api.fluent.en_GB.toBeEmpty/g;' \
+-pe 's/.isEmpty\(/.toBeEmpty\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotEmpty/import ch.tutteli.atrium.api.fluent.en_GB.notToBeEmpty/g;' \
+-pe 's/.isNotEmpty\(/.notToBeEmpty\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotBlank/import ch.tutteli.atrium.api.fluent.en_GB.notToBeBlank/g;' \
+-pe 's/.isNotBlank\(/.notToBeBlank\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.matches/import ch.tutteli.atrium.api.$1.en_GB.toMatch/g;' \
+-pe 's/([. ])matches[\( ])/$toMatch$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.mismatches/import ch.tutteli.atrium.api.$1.en_GB.notToMatch/g;' \
+-pe 's/([. ])mismatches[\( ])/$notToMatch$2/g;' \
 
 ```
 
