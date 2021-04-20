@@ -140,7 +140,8 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])matches[\( ])/$toMatch$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.mismatches/import ch.tutteli.atrium.api.$1.en_GB.notToMatch/g;' \
 -pe 's/([. ])mismatches[\( ])/$notToMatch$2/g;' \
-
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.hasSize/import ch.tutteli.atrium.api.$1.en_GB.toHaveSize/g;' \
+-pe 's/([. ])hasSize[\( ])/$toHaveSize$2/g;' \
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
