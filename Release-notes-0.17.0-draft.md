@@ -100,48 +100,58 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
 ```
 find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
--pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)/import ch.tutteli.atrium.api.verbs.expect/g;' \
+-pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)\n/import ch.tutteli.atrium.api.verbs.expect\n/g;' \
 -pe 's/(assert|assertThat)\(/expect\(/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.toBe/import ch.tutteli.atrium.api.$1.en_GB.toEqual/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.toBe\n/import ch.tutteli.atrium.api.$1.en_GB.toEqual\n/g;' \
 -pe 's/([. ]toBe([\( ])/$1toEqual$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.notToBe/import ch.tutteli.atrium.api.$1.en_GB.notToEqual/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.notToBe\n/import ch.tutteli.atrium.api.$1.en_GB.notToEqual\n/g;' \
 -pe 's/([. ])notToBe([\( ])/$1notToEqual$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isSameAs/import ch.tutteli.atrium.api.$1.en_GB.toBeTheInstance/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isSameAs\n/import ch.tutteli.atrium.api.$1.en_GB.toBeTheInstance\n/g;' \
 -pe 's/([. ])isSameAs([\( ])/$1toBeTheInstance$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotSameAs/import ch.tutteli.atrium.api.$1.en_GB.notToBeTheInstance/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotSameAs\n/import ch.tutteli.atrium.api.$1.en_GB.notToBeTheInstance\n/g;' \
 -pe 's/([. ])isNotSameAs([\( ])/$1notToBeTheInstance$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isA/import ch.tutteli.atrium.api.$1.en_GB.toBeAnInstanceOf/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isA\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAnInstanceOf\n/g;' \
 -pe 's/([. ])isA</$toBeAnInstanceOf</g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNoneOf/import ch.tutteli.atrium.api.$1.en_GB.notToBeOneOf/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNoneOf\n/import ch.tutteli.atrium.api.$1.en_GB.notToBeOneOf\n/g;' \
 -pe 's/([. ])isNoneOf[\( ])/$1notToBeOneOf$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotIn/import ch.tutteli.atrium.api.$1.en_GB.notToBeIn/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotIn\n/import ch.tutteli.atrium.api.$1.en_GB.notToBeIn\n/g;' \
 -pe 's/([. ])isNotIn[\( ])/$1notToBeIn$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNot/import ch.tutteli.atrium.api.$1.en_GB.notToContain/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNot\n/import ch.tutteli.atrium.api.$1.en_GB.notToContain\n/g;' \
 -pe 's/([. ])containsNot[\( ])/$notToContain$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsRegex/import ch.tutteli.atrium.api.$1.en_GB.toContainRegex/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsRegex\n/import ch.tutteli.atrium.api.$1.en_GB.toContainRegex\n/g;' \
 -pe 's/([. ])containsRegex[\( ])/$toContainRegex$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.contains/import ch.tutteli.atrium.api.$1.en_GB.toContain/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.contains\n/import ch.tutteli.atrium.api.$1.en_GB.toContain\n/g;' \
 -pe 's/([. ])contains[\( ])/$toContain$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.startsWith/import ch.tutteli.atrium.api.$1.en_GB.toStartWith/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.startsWith\n/import ch.tutteli.atrium.api.$1.en_GB.toStartWith\n/g;' \
 -pe 's/([. ])startsWith[\( ])/$toStartWith$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.startsNotWith/import ch.tutteli.atrium.api.$1.en_GB.notToStartWith/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.startsNotWith\n/import ch.tutteli.atrium.api.$1.en_GB.notToStartWith\n/g;' \
 -pe 's/([. ])startsNotWith[\( ])/$notToStartWith$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsWith/import ch.tutteli.atrium.api.$1.en_GB.toEndWith/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsWith\n/import ch.tutteli.atrium.api.$1.en_GB.toEndWith\n/g;' \
 -pe 's/([. ])endsWith[\( ])/$toEndWith$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsNotWith/import ch.tutteli.atrium.api.$1.en_GB.notToEndWith/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsNotWith\n/import ch.tutteli.atrium.api.$1.en_GB.notToEndWith\n/g;' \
 -pe 's/([. ])endsNotWith[\( ])/$notToEndWith$2/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isEmpty/import ch.tutteli.atrium.api.fluent.en_GB.toBeEmpty/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isEmpty\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeEmpty\n/g;' \
 -pe 's/.isEmpty\(/.toBeEmpty\(/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotEmpty/import ch.tutteli.atrium.api.fluent.en_GB.notToBeEmpty/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotEmpty\n/import ch.tutteli.atrium.api.fluent.en_GB.notToBeEmpty\n/g;' \
 -pe 's/.isNotEmpty\(/.notToBeEmpty\(/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotBlank/import ch.tutteli.atrium.api.fluent.en_GB.notToBeBlank/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotBlank\n/import ch.tutteli.atrium.api.fluent.en_GB.notToBeBlank\n/g;' \
 -pe 's/.isNotBlank\(/.notToBeBlank\(/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.matches/import ch.tutteli.atrium.api.$1.en_GB.toMatch/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.matches\n/import ch.tutteli.atrium.api.$1.en_GB.toMatch\n/g;' \
 -pe 's/([. ])matches[\( ])/$toMatch$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.mismatches/import ch.tutteli.atrium.api.$1.en_GB.notToMatch/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.mismatches\n/import ch.tutteli.atrium.api.$1.en_GB.notToMatch\n/g;' \
 -pe 's/([. ])mismatches[\( ])/$notToMatch$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.hasSize/import ch.tutteli.atrium.api.$1.en_GB.toHaveSize/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.hasSize\n/import ch.tutteli.atrium.api.$1.en_GB.toHaveSize\n/g;' \
 -pe 's/([. ])hasSize[\( ])/$toHaveSize$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isLessThan\n/import ch.tutteli.atrium.api.$1.en_GB.toBeLessThan\n/g;' \
+-pe 's/([. ])isLessThan[\( ])/$toBeLessThan$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isLessThanOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeLessThanOrEqual\n/g;' \
+-pe 's/([. ])isLessThanOrEqual[\( ])/$toBeLessThanOrEqual$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isGreaterThan\n/import ch.tutteli.atrium.api.$1.en_GB.toBeGreaterThan\n/g;' \
+-pe 's/([. ])isGreaterThan[\( ])/$toBeGreaterThan$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isGreaterThanOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeGreaterThanOrEqual\n/g;' \
+-pe 's/([. ])isGreaterThanOrEqual[\( ])/$toBeGreaterThanOrEqual$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isEqualComparingTo\n/import ch.tutteli.atrium.api.$1.en_GB.toBeEqualComparingTo\n/g;' \
+-pe 's/([. ])isEqualComparingTo[\( ])/$toBeEqualComparingTo$2/g;' \
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
