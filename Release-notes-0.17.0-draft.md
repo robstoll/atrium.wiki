@@ -144,11 +144,11 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])hasSize[\( ])/$toHaveSize$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isLessThan\n/import ch.tutteli.atrium.api.$1.en_GB.toBeLessThan\n/g;' \
 -pe 's/([. ])isLessThan[\( ])/$toBeLessThan$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isLessThanOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeLessThanOrEqual\n/g;' \
--pe 's/([. ])isLessThanOrEqual[\( ])/$toBeLessThanOrEqual$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isLessThanOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeLessThanOrEqualTo\n/g;' \
+-pe 's/([. ])isLessThanOrEqual[\( ])/$toBeLessThanOrEqualTo$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isGreaterThan\n/import ch.tutteli.atrium.api.$1.en_GB.toBeGreaterThan\n/g;' \
 -pe 's/([. ])isGreaterThan[\( ])/$toBeGreaterThan$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isGreaterThanOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeGreaterThanOrEqual\n/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isGreaterThanOrEqualTo\n/import ch.tutteli.atrium.api.$1.en_GB.toBeGreaterThanOrEqualTo\n/g;' \
 -pe 's/([. ])isGreaterThanOrEqual[\( ])/$toBeGreaterThanOrEqual$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isEqualComparingTo\n/import ch.tutteli.atrium.api.$1.en_GB.toBeEqualComparingTo\n/g;' \
 -pe 's/([. ])isEqualComparingTo[\( ])/$toBeEqualComparingTo$2/g;' \
