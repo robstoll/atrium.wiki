@@ -11,6 +11,8 @@
 
 <a name="new-features"></a>
 # New Features
+- #878 notToBeGreaterThan and notToBeLessThan
+- #  toBeEmptyOrAll, toBeEmptyOrNone
 
 <a name="new-features-api"></a> 
 ## All APIs
@@ -152,6 +154,8 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([. ])isGreaterThanOrEqual[\( ])/$toBeGreaterThanOrEqual$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isEqualComparingTo\n/import ch.tutteli.atrium.api.$1.en_GB.toBeEqualComparingTo\n/g;' \
 -pe 's/([. ])isEqualComparingTo[\( ])/$toBeEqualComparingTo$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.toBeWithErrorTolerance\n/import ch.tutteli.atrium.api.$1.en_GB.toEqualWithErrorTolerance\n/g;' \
+-pe 's/([. ])toBeWithErrorTolerance[\( ])/$toEqualWithErrorTolerance$2/g;' \
 ```
 
 Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
