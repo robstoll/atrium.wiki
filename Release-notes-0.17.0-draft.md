@@ -12,7 +12,6 @@
 <a name="new-features"></a>
 # New Features
 - #878 notToBeGreaterThan and notToBeLessThan
-- #  toBeEmptyOrAll, toBeEmptyOrNone
 
 <a name="new-features-api"></a> 
 ## All APIs
