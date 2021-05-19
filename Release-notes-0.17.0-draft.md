@@ -194,12 +194,13 @@ It might well be that the above commands replace a bit too much in certain cirum
 
 The above command does not include the replacement of `hasNext` and `hasNotNext` as the replacement is depending on the type of the subject of the assertion. Please use the suggested replacements in the `@Deprecated` annotation.
 
-Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.15.0
+Please have a look at older release-notes in case you don't migrate from 0.12.0 - 0.16.0
 
 <a name="sponsors"></a> 
 # Sponsors
 
 We would like to thank [Tegonal GmbH](https://www.tegonal.com) for sponsoring Support and PR-Review time.
+And also a big thank you for sponsoring some time to speed up the transition to the new to + infitive naming schema 🙃
 
 *Are you are using Atrium at work?* 
 
