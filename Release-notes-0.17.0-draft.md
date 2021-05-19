@@ -71,7 +71,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
 
 - we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file
-- we will rename files named iterableLike/mapLikeContains... to iterableLike/mapLikeToContain which is a binary compatibility change
+- we will rename files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary compatibility change
 
 
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
