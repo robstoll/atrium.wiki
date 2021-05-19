@@ -44,9 +44,11 @@ TODO check if we really did this
   - deprecated correspondingly all translation enum entries which did not follow this convention
  
 ## Deprecations with 0.18.0
+
+## Deprecations with 0.19.0
 We will make a major refactoring on core and logic level where we will:
-- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.20.0 at the latest)
-- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.19.0)
+- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.21.0 at the latest)
+- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.20.0)
 
 Those changes should not affect most Atrium users. It will affect you if you:
 - created own assertion function based on `assertionBuilder` or other types which are defined in core or logic. 
@@ -69,6 +71,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
 
 - we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file
+- we will rename files named iterableLike/mapLikeContains... to iterableLike/mapLikeToContain which is a binary compatibility change
 
 
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
