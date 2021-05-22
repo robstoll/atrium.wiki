@@ -14,7 +14,7 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- #878 notToBeGreaterThan and notToBeLessThan
+- notToBeGreaterThan and notToBeLessThan #878 => thanks to @jGleitz for the feature request
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -190,6 +190,10 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])containsKey[\( ])/$1toContainKey$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNotKey\n/import ch.tutteli.atrium.api.$1.en_GB.notToContainKey\n/g;' \
 -pe 's/([\. ])containsNotKey[\( ])/$1notToContainKey$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isKeyValue\n/import ch.tutteli.atrium.api.$1.en_GB.toEqualKeyValue\n/g;' \
+-pe 's/([\. ])isKeyValue[\( ])/$1toEqualKeyValue$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.messageContains\n/import ch.tutteli.atrium.api.$1.en_GB.messageToContain\n/g;' \
+-pe 's/([\. ])messageContains[\( ])/$1messageToContain$2/g;' \
 ```
 
 It might well be that the above commands replace a bit too much in certain cirumstances (e.g. if you use Kotlin's `all`, `any` or `none` in tests) - we guess that reverting those cases is still faster than applying suggestions manually. Feel free to remove the corresponding problematic lines and use the replacements for those cases instead.
