@@ -39,13 +39,15 @@
 
 <a name="deprecation"></a>  
 # Deprecation
-
+- we deprecated the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema; they will be removed with 0.18.0 => switch to expect
+- basically all expectation functions which did not follow the `to + infinitive` naming schema. 
 
 TODO check if we really did this
-- basically all expectation functions in api-fluent as we move to a consistent `to + infinitive` naming schema in api-fluent. 
-  - deprecated correspondingly all translation enum entries which did not follow this convention
+
+
  
 ## Deprecations with 0.18.0
+- we will deprecate all translation enum entries which do not follow the `to + infinitive` naming schema
 
 ## Deprecations with 0.19.0
 We will make a major refactoring on core and logic level where we will:
