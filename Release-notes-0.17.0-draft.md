@@ -11,11 +11,10 @@
 
 <a name="new-features"></a>
 # New Features
-- #878 notToBeGreaterThan and notToBeLessThan
 
 <a name="new-features-api"></a> 
 ## All APIs
-- none this time
+- #878 notToBeGreaterThan and notToBeLessThan
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -33,7 +32,10 @@
 
 <a name="improvements"></a>  
 # Improvements
-- none this time
+- improve reporting for containsDuplicates #813 => thanks to @wordhou for the implementation
+- add samples for iterableExpectations of api-fluent #651 => thanks to @wordhou
+- add samples for mapExpectations of api-infix #861 => thanks to @kacmacuna
+- add samples for mapEntryExpectations of api-infix #862 => thanks to @kacmacuna
 
 <a name="deprecation"></a>  
 # Deprecation
