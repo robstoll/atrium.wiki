@@ -194,6 +194,26 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])isKeyValue[\( ])/$1toEqualKeyValue$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.messageContains\n/import ch.tutteli.atrium.api.$1.en_GB.messageToContain\n/g;' \
 -pe 's/([\. ])messageContains[\( ])/$1messageToContain$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNumericallyEqualTo\n/import ch.tutteli.atrium.api.$1.en_GB.toEqualNumerically\n/g;' \
+-pe 's/([\. ])isNumericallyEqualTo[\( ])/$1toEqualNumerically$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotNumericallyEqualTo\n/import ch.tutteli.atrium.api.$1.en_GB.notToEqualNumerically\n/g;' \
+-pe 's/([\. ])isNotNumericallyEqualTo[\( ])/$1notToEqualNumerically$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isEqualIncludingScale\n/import ch.tutteli.atrium.api.$1.en_GB.toEqualIncludingScale\n/g;' \
+-pe 's/([\. ])isEqualIncludingScale[\( ])/$1toEqualIncludingScale$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotEqualIncludingScale\n/import ch.tutteli.atrium.api.$1.en_GB.notToEqualIncludingScale\n/g;' \
+-pe 's/([\. ])isNotEqualIncludingScale[\( ])/$1notToEqualIncludingScale$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isBefore\n/import ch.tutteli.atrium.api.$1.en_GB.toBeBefore\n/g;' \
+-pe 's/([\. ])isBefore[\( ])/$1toBeBefore$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isBeforeOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeBeforeOrTheSamePointInTimeAs\n/g;' \
+-pe 's/([\. ])isBeforeOrEqual[\( ])/$1toBeBeforeOrTheSamePointInTimeAs$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isAfter\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAfter\n/g;' \
+-pe 's/([\. ])isAfter[\( ])/$1toBeAfter$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isAfterOrEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAfterOrTheSamePointInTimeAs\n/g;' \
+-pe 's/([\. ])isAfterOrEqual[\( ])/$1toBeAfterOrTheSamePointInTimeAs$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeTheSamePointInTimeAs\n/g;' \
+-pe 's/([\. ])isEqual[\( ])/$1toBeTheSamePointInTimeAs$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isPresent\n/import ch.tutteli.atrium.api.fluent.en_GB.toBePresent\n/g;' \
+-pe 's/.isPresent\(/.toBePresent\(/g;' \
 ```
 
 It might well be that the above commands replace a bit too much in certain cirumstances (e.g. if you use Kotlin's `all`, `any` or `none` in tests) - we guess that reverting those cases is still faster than applying suggestions manually. Feel free to remove the corresponding problematic lines and use the replacements for those cases instead.
