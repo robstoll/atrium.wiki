@@ -216,6 +216,10 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])isEqual[\( ])/$1toBeTheSamePointInTimeAs$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isPresent\n/import ch.tutteli.atrium.api.fluent.en_GB.toBePresent\n/g;' \
 -pe 's/.isPresent\(/.toBePresent\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isSuccess\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeSuccess\n/g;' \
+-pe 's/.isSuccess\(/.toBeASuccess\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isFailure\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAFailure\n/g;' \
+-pe 's/([\. ])isFailure[\( ])/$1toBeAFailure$2/g;' \
 ```
 
 It might well be that the above commands replace a bit too much in certain cirumstances (e.g. if you use Kotlin's `all`, `any` or `none` in tests) - we guess that reverting those cases is still faster than applying suggestions manually. Feel free to remove the corresponding problematic lines and use the replacements for those cases instead.
