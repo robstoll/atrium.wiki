@@ -216,8 +216,11 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])isEqual[\( ])/$1toBeTheSamePointInTimeAs$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isPresent\n/import ch.tutteli.atrium.api.fluent.en_GB.toBePresent\n/g;' \
 -pe 's/.isPresent\(/.toBePresent\(/g;' \
--pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isSuccess\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeSuccess\n/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isSuccess\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeASuccess\n/g;' \
 -pe 's/.isSuccess\(/.toBeASuccess\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.infix.en_GB.success\n/import ch.tutteli.atrium.api.infix.en_GB.aSuccess\n/g;' \
+-pe 's/toBe\(success\)/toBe\(aSuccess\)/g;' \
+-pe 's/toBe success \{/toBe aSuccess \{/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isFailure\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAFailure\n/g;' \
 -pe 's/([\. ])isFailure[\( ])/$1toBeAFailure$2/g;' \
 ```
