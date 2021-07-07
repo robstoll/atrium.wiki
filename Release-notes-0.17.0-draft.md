@@ -180,8 +180,8 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])all[\( ])/$1toHaveElementsAndAll$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.all\n/import ch.tutteli.atrium.api.$1.en_GB.toHaveElementsAndAll\n/g;' \
 -pe 's/([\. ])all[\( ])/$1toHaveElementsAndAll$2/g;' \
--pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNoDuplicates\n/import ch.tutteli.atrium.api.$1.en_GB.notToContainDuplicates\n/g;' \
--pe 's/([\. ])containsNoDuplicates[\( ])/$1notToContainDuplicates$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsNoDuplicates\n/import ch.tutteli.atrium.api.$1.en_GB.toHaveElementsAndNoDuplicates\n/g;' \
+-pe 's/([\. ])containsNoDuplicates[\( ])/$toHaveElementsAndNoDuplicates$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsOnly\n/import ch.tutteli.atrium.api.$1.en_GB.toContainOnly\n/g;' \
 -pe 's/([\. ])containsOnly[\( ])/$1toContainOnly$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.containsEntriesOf\n/import ch.tutteli.atrium.api.$1.en_GB.toContainEntriesOf\n/g;' \
