@@ -107,8 +107,10 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 <a name="migration"></a>
 # Migrating deprecated functionality
 
-The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
+The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith. It's not perfect either, e.g. we replace `startsWith` which could also be used in your tests for something else than asserting. But we still think migrating this way is faster than via ReplaceWith.
 ```
+
+
 find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)\n/import ch.tutteli.atrium.api.verbs.expect\n/g;' \
 -pe 's/(assert|assertThat)\(/expect\(/g;' \
@@ -120,6 +122,8 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])isSameAs([\( ])/$1toBeTheInstance$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNotSameAs\n/import ch.tutteli.atrium.api.$1.en_GB.notToBeTheInstance\n/g;' \
 -pe 's/([\. ])isNotSameAs([\( ])/$1notToBeTheInstance$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.notToBeNull\n/import ch.tutteli.atrium.api.$1.en_GB.notToEqualNull\n/g;' \
+-pe 's/([\. ])notToBeNull([\( ])/$1notToEqualNull$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isA\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAnInstanceOf\n/g;' \
 -pe 's/([\. ])isA</$toBeAnInstanceOf</g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isNoneOf\n/import ch.tutteli.atrium.api.$1.en_GB.notToBeOneOf\n/g;' \
@@ -143,11 +147,11 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.endsNotWith\n/import ch.tutteli.atrium.api.$1.en_GB.notToEndWith\n/g;' \
 -pe 's/([\. ])endsNotWith([\( ])/$1notToEndWith$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isEmpty\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeEmpty\n/g;' \
--pe 's/.isEmpty\(/.toBeEmpty\(/g;' \
+-pe 's/([\. ])isEmpty\(/$1toBeEmpty\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotEmpty\n/import ch.tutteli.atrium.api.fluent.en_GB.notToBeEmpty\n/g;' \
--pe 's/.isNotEmpty\(/.notToBeEmpty\(/g;' \
+-pe 's/([\. ])isNotEmpty\(/$1notToBeEmpty\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isNotBlank\n/import ch.tutteli.atrium.api.fluent.en_GB.notToBeBlank\n/g;' \
--pe 's/.isNotBlank\(/.notToBeBlank\(/g;' \
+-pe 's/([\. ])isNotBlank\(/notToBeBlank\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.matches\n/import ch.tutteli.atrium.api.$1.en_GB.toMatch\n/g;' \
 -pe 's/([\. ])matches([\( ])/$1toMatch$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.mismatches\n/import ch.tutteli.atrium.api.$1.en_GB.notToMatch\n/g;' \
@@ -215,14 +219,30 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isEqual\n/import ch.tutteli.atrium.api.$1.en_GB.toBeTheSamePointInTimeAs\n/g;' \
 -pe 's/([\. ])isEqual([\( ])/$1toBeTheSamePointInTimeAs$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isPresent\n/import ch.tutteli.atrium.api.fluent.en_GB.toBePresent\n/g;' \
--pe 's/.isPresent\(/.toBePresent\(/g;' \
+-pe 's/([\. ])isPresent\(/$1toBePresent\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isSuccess\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeASuccess\n/g;' \
--pe 's/.isSuccess\(/.toBeASuccess\(/g;' \
+-pe 's/([\. ])isSuccess\(/$1toBeASuccess\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.infix.en_GB.success\n/import ch.tutteli.atrium.api.infix.en_GB.aSuccess\n/g;' \
 -pe 's/toBe\(success\)/toBe\(aSuccess\)/g;' \
 -pe 's/toBe success \{/toBe aSuccess \{/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.isFailure\n/import ch.tutteli.atrium.api.$1.en_GB.toBeAFailure\n/g;' \
--pe 's/([\. ])isFailure([\( ])/$1toBeAFailure$2/g;'
+-pe 's/([\. ])isFailure([\( ])/$1toBeAFailure$2/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.exists\n/import ch.tutteli.atrium.api.fluent.en_GB.toExist\n/g;' \
+-pe 's/([\. ])exists\(/$1toExist\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.existsNot\n/import ch.tutteli.atrium.api.fluent.en_GB.notToExist\n/g;' \
+-pe 's/([\. ])existsNot\(/$1notToExist\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.is(Readable|Writable|Executable|Absolute|Relative)\n/import ch.tutteli.atrium.api.fluent.en_GB.toBe$1\n/g;' \
+-pe 's/([\. ])is(Readable|Writable|Executable|Absolute|Relative)\(/$1toBe$2\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.is(RegularFile|Directory|SymbolicLink)\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeA$1\n/g;' \
+-pe 's/([\. ])is(RegularFile|Directory|SymbolicLink)\(/$1toBeA$2\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.isEmptyDirectory\n/import ch.tutteli.atrium.api.fluent.en_GB.toBeAnEmptyDirectory\n/g;' \
+-pe 's/([\. ])isEmptyDirectory\(/$1toBeAnEmptyDirectory\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.hasDirectoryEntry\n/import ch.tutteli.atrium.api.fluent.en_GB.toHaveTheDirectoryEntries\n/g;' \
+-pe 's/([\. ])hasDirectoryEntry\(/$1toHaveTheDirectoryEntries\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.hasSameTextualContentAs\n/import ch.tutteli.atrium.api.fluent.en_GB.toHaveTheSameTextualContentAs\n/g;' \
+-pe 's/([\. ])hasSameTextualContentAs\(/$1toHaveTheSameTextualContentAs\(/g;' \
+-pe 's/import ch.tutteli.atrium.api.fluent.en_GB.hasSameBinaryContentAs\n/import ch.tutteli.atrium.api.fluent.en_GB.toHaveTheSameBinaryContentAs\n/g;' \
+-pe 's/([\. ])hasSameBinaryContentAs\(/$1toHaveTheSameBinaryContentAs\(/g;'
 ```
 
 It might well be that the above commands replace a bit too much in certain cirumstances (e.g. if you use Kotlin's `all`, `any` or `none` in tests) - we guess that reverting those cases is still faster than applying suggestions manually. Feel free to remove the corresponding problematic lines and use the replacements for those cases instead.
