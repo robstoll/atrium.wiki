@@ -40,11 +40,7 @@
 <a name="deprecation"></a>  
 # Deprecation
 - we deprecated the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema; they will be removed with 0.18.0 => switch to expect
-- basically all expectation functions which did not follow the `to + infinitive` naming schema. 
-
-TODO check if we really did this
-
-
+- basically all expectation functions which did not follow the `to + infinitive` naming schema => see [migration](#migration) further below
  
 ## Deprecations with 0.18.0
 - we will deprecate all translation enum entries which do not follow the `to + infinitive` naming schema
@@ -76,30 +72,14 @@ First of all, see deprecation above which will be removed with 0.18.0, some of t
 
 - we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
 - we will rename files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
+- we will generate jdk 1.8 byte code an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk8) => might affect you in case you still generate jdk1.6 in tests as inlining will not work (jdk1.8 code cannot be inlined into jdk1.6)
 
-
+## Breaking Changes with 0.19.0
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
-- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.18.0
-- we will no longer generate jdk 1.6 code but switch to jdk 1.8 and thus also use Kotlin's stlib-jdk8 library
+- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.19.0
 
-TODO: Check below we should have removed them already in 0.17.0
-
-
-
-
-Moreover:
-- 
-
-
-TODO check if we really carried out the following
+## Breaking Changes with 0.20.0
 - we will remove all deprecated ...Assertions as well as other deprecating stuff on the logic level.
-
-
-TODO check which points have not been carried out with 0.16.0
-
-
-- we will rename files on the API level which is a binary break
-
 
 ## Breaking Changes with 1.0.0
 See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
@@ -107,7 +87,7 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 <a name="migration"></a>
 # Migrating deprecated functionality
 
-The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith. It's not perfect either, e.g. we replace `startsWith` which could also be used in your tests for something else than asserting. But we still think migrating this way is faster than via ReplaceWith.
+The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
 ```
 
 
@@ -245,7 +225,7 @@ find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
 -pe 's/([\. ])hasSameBinaryContentAs\(/$1toHaveTheSameBinaryContentAs\(/g;'
 ```
 
-It might well be that the above commands replace a bit too much in certain cirumstances (e.g. if you use Kotlin's `all`, `any` or `none` in tests) - we guess that reverting those cases is still faster than applying suggestions manually. Feel free to remove the corresponding problematic lines and use the replacements for those cases instead.
+It might well be that the above commands replace a bit too much in certain cirumstances (e.g. if you use Kotlin's `all`, `any` or `none` in tests or `startsWith`, `endsWith` etc.) - we guess that reverting those cases is still faster than applying suggestions manually. Feel free to remove the corresponding problematic lines and use the replacements for those cases instead.
 
 The above command does not include the replacement of `hasNext` and `hasNotNext` as the replacement is depending on the type of the subject of the assertion. Please use the suggested replacements in the `@Deprecated` annotation.
 
