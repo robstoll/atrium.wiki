@@ -73,6 +73,7 @@ First of all, see deprecation above which will be removed with 0.18.0, some of t
 - we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
 - we will rename files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
 - we will generate jdk 1.8 byte code an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk8) => might affect you in case you still generate jdk1.6 in tests as inlining will not work (jdk1.8 code cannot be inlined into jdk1.6)
+- we will upgrade to gradle 7.1.1 which could potentially cause problems for users which use an older version of gradle
 
 ## Breaking Changes with 0.19.0
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
@@ -80,6 +81,7 @@ First of all, see deprecation above which will be removed with 0.18.0, some of t
 
 ## Breaking Changes with 0.20.0
 - we will remove all deprecated ...Assertions as well as other deprecating stuff on the logic level.
+
 
 ## Breaking Changes with 1.0.0
 See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
