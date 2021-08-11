@@ -72,7 +72,7 @@ First of all, see deprecation above which will be removed with 0.18.0, some of t
 
 - we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
 - we will rename files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
-- we will generate jdk 1.8 byte code an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk8) => might affect you in case you still generate jdk1.6 in tests as inlining will not work (jdk1.8 code cannot be inlined into jdk1.6)
+- we will generate jdk 11 byte code (yes, we skip jdk8 as newer android versions support jdk11 byte code) an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk11) => might affect you in case you still generate jdk1.6 or jdk1.8 in tests as inlining will not work (jdk11 code cannot be inlined into jdk1.6 or jdk1.8)
 
 ## Breaking Changes with 0.19.0
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
