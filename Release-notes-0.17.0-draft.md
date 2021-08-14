@@ -90,9 +90,7 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 
 The following command is carrying out some search & replace so that you don't need to rely on the (unfortunately sometimes buggy) behaviour of ReplaceWith.
 ```
-
-
-find ./ -path "*/test/*" -name "*.kt" | xargs perl -0777 -i \
+find . -type f -name "*.kt" -a \( -path "*/src/test/*" -o -path "*/src/*Test/*" \) | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)\n/import ch.tutteli.atrium.api.verbs.expect\n/g;' \
 -pe 's/(assert|assertThat)\(/expect\(/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.toBe\n/import ch.tutteli.atrium.api.$1.en_GB.toEqual\n/g;' \
