@@ -92,7 +92,7 @@ The following command is carrying out some search & replace so that you don't ne
 ```
 find . -type f -name "*.kt" -a \( -path "*/src/test/*" -o -path "*/src/*Test/*" \) | xargs perl -0777 -i \
 -pe 's/import ch.tutteli.atrium.api.verbs.(assert|assertThat)\n/import ch.tutteli.atrium.api.verbs.expect\n/g;' \
--pe 's/(assert|assertThat)([\(\{]/expect$1/g;' \
+-pe 's/(assert|assertThat)([\(\{])/expect$1/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.toBe\n/import ch.tutteli.atrium.api.$1.en_GB.toEqual\n/g;' \
 -pe 's/([\. ])toBe([\( ])/$1toEqual$2/g;' \
 -pe 's/import ch.tutteli.atrium.api.(fluent|infix).en_GB.notToBe\n/import ch.tutteli.atrium.api.$1.en_GB.notToEqual\n/g;' \
