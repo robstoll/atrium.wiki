@@ -15,6 +15,8 @@
 <a name="new-features-api"></a> 
 ## All APIs
 - notToBeGreaterThan and notToBeLessThan #878 => thanks to @jGleitz for the feature request
+- notToBeReadable => thanks to @botex98 for the implementation
+- Add option to display only unexpected or missing elements in asserts on collections #292 
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -28,14 +30,32 @@
 
 <a name="fixes"></a>
 # Fixes
-- none this time
+- fix empty feature extractor #950 
 
 <a name="improvements"></a>  
 # Improvements
+- Move hasNext() check out of Iterable.all #305 => thanks to @wordhou for the implementation
 - improve reporting for containsDuplicates #813 => thanks to @wordhou for the implementation
+- less verbose containsNot reporting and more hints #722 => thanks to @wordhou for the implementation
+- don't show number of occurrences for contains.inAnyOrder.atLeast(1) #310 => thanks to @wordhou for the implementation
+- rename withFailureHint to withHelpOnFailure #671 => thanks to @stevenlmcgraw for the implementation
+- show more than first line when using mocha test runner #691 => thanks to @wordhou for the implementation
+- Empty assertionCreator lambda warning is added twice #933  => thanks to @wordhou for the implementation
+- rewrite samples to use Kotlin DSL for gradle #873 => thanks to @wordhou
 - add samples for iterableExpectations of api-fluent #651 => thanks to @wordhou
+- add samples for fun0Assertions of api-fluent #650 => thanks to @szatyinadam
 - add samples for mapExpectations of api-infix #861 => thanks to @kacmacuna
 - add samples for mapEntryExpectations of api-infix #862 => thanks to @kacmacuna
+- add samples for bigDecimalExpectations of api-fluent #904 => thanks to @timacosta 
+- add samples for pathExpectations of api-fluent #919 => thanks to @kacmacuna
+- add samples for throwableExpectations of api-fluent #658 => thanks to @szatyinadam
+- add samples for chronoLocalDateExpectations of api-fluent #914 => thanks to @dias-wagner
+- add samples for chronoLocalDateTimeExpectations of api-fluent #915 => thanks to @dias-wagner
+- add samples for chronoZonedDateTimeExpectations of api-fluent #916 => thanks to @dias-wagner
+- add samples for arrayAssertions of api-infix #675 => thanks to @szatyinadam
+- add samples for pairAssertions of api-infix #679 => thanks to @szatyinadam
+- Add ChronoLocalDate, ChronoLocalDateTime and ChronoZonedDateTime expectation samples for the infix api #941 => thanks to @dias-wagner
+
 
 <a name="deprecation"></a>  
 # Deprecation
