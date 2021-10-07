@@ -14,6 +14,7 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
+- Refactor/Renaming to a consistent to + infitive schema #840
 - notToBeGreaterThan and notToBeLessThan #878 => thanks to @jGleitz for the feature request
 - notToBeReadable => thanks to @botex98 for the implementation
 - Add option to display only unexpected or missing elements in asserts on collections #292 
