@@ -50,11 +50,13 @@
 - add samples for bigDecimalExpectations of api-fluent #904 => thanks to @timacosta 
 - add samples for pathExpectations of api-fluent #919 => thanks to @kacmacuna
 - add samples for throwableExpectations of api-fluent #658 => thanks to @szatyinadam
+- add samples for infix throwable expectations #1002 => thanks to @szatyinadam
 - add samples for chronoLocalDateExpectations of api-fluent #914 => thanks to @dias-wagner
 - add samples for chronoLocalDateTimeExpectations of api-fluent #915 => thanks to @dias-wagner
 - add samples for chronoZonedDateTimeExpectations of api-fluent #916 => thanks to @dias-wagner
 - add samples for arrayAssertions of api-infix #675 => thanks to @szatyinadam
 - add samples for pairAssertions of api-infix #679 => thanks to @szatyinadam
+- add samples for sequenceExpectations of api-fluent #657 => thanks to @loge1998
 - Add ChronoLocalDate, ChronoLocalDateTime and ChronoZonedDateTime expectation samples for the infix api #941 => thanks to @dias-wagner
 
 
