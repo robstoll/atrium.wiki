@@ -16,7 +16,9 @@
 ## All APIs
 - Refactor/Renaming to a consistent to + infitive schema #840
 - notToBeGreaterThan and notToBeLessThan #878 => thanks to @jGleitz for the feature request
-- notToBeReadable => thanks to @botex98 for the implementation
+- add Path.notToBeWritable #1001 => thanks to @rhushikesh for the implementation
+- add Path.notToBeExecutable #1015 => thanks to @rhushikesh for the implementation
+- add Path.notToBeReadable #942 => thanks to @botex98 for the implementation
 - Add option to display only unexpected or missing elements in asserts on collections #292 
 
 ## api-fluent-en_GB
@@ -47,6 +49,9 @@
 - add samples for fun0Assertions of api-fluent #650 => thanks to @szatyinadam
 - add samples for mapExpectations of api-infix #861 => thanks to @kacmacuna
 - add samples for mapEntryExpectations of api-infix #862 => thanks to @kacmacuna
+- add samples for iterableExpectations of api-infix #992 => thanks to @vinayak03
+- add samples for fileAssertions of api-fluent #994 => thanks to @iljakorneckis
+- add samples for resultExpectations of api-fluent #993 => thanks to @vinayak03
 - add samples for bigDecimalExpectations of api-fluent #904 => thanks to @timacosta 
 - add samples for pathExpectations of api-fluent #919 => thanks to @kacmacuna
 - add samples for throwableExpectations of api-fluent #658 => thanks to @szatyinadam
@@ -54,9 +59,14 @@
 - add samples for chronoLocalDateExpectations of api-fluent #914 => thanks to @dias-wagner
 - add samples for chronoLocalDateTimeExpectations of api-fluent #915 => thanks to @dias-wagner
 - add samples for chronoZonedDateTimeExpectations of api-fluent #916 => thanks to @dias-wagner
+- add samples for localDateAssertions of api-fluent and api-infix #996 => thanks to @rhushikesh
+- add samples for localDateTimeAssertions of api-fluent and api-infix #997 => thanks to @rhushikesh
+- add samples for zonedDateTimeAssertions of api-fluent #998 => thanks to @vinayak03
 - add samples for arrayAssertions of api-infix #675 => thanks to @szatyinadam
 - add samples for pairAssertions of api-infix #679 => thanks to @szatyinadam
+- add samples for pathExpectations of api-infix #999 => thanks to @rhushikesh
 - add samples for sequenceExpectations of api-fluent #657 => thanks to @loge1998
+- add samples for ZonedDateTime to api-infix #1019 => thanks to @iljakorneckis
 - Add ChronoLocalDate, ChronoLocalDateTime and ChronoZonedDateTime expectation samples for the infix api #941 => thanks to @dias-wagner
 
 
