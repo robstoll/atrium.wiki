@@ -24,7 +24,7 @@
 
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
-- none this time
+- not a feature as such but more a recommendation. We started to split API files into XyExpectations.kt, XyFeatureExtractor.kt and XySubjectChangers.kt -- we think it will help to get the distinction between those three categories
 
 <a name="fixes"></a>
 # Fixes
