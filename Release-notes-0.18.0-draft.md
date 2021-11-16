@@ -20,7 +20,7 @@
 - no fluent only additions this time
 
 ## api-infx-en_GB
-- no infix only additions this time
+-  add report option to inGiven order only in api-infix #1050 
 
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
@@ -32,6 +32,7 @@
 
 <a name="improvements"></a>  
 # Improvements
+- include given type in err msg of IterableLikeToIterableTransformer #1057 
 
 
 
