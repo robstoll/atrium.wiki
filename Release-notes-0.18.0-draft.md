@@ -20,7 +20,7 @@
 - no fluent only additions this time
 
 ## api-infx-en_GB
--  add report option to inGiven order only in api-infix #1050 
+-  add report option to `inGiven order and only` in api-infix #1050 
 
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
@@ -32,15 +32,14 @@
 
 <a name="improvements"></a>  
 # Improvements
-- include given type in err msg of IterableLikeToIterableTransformer #1057 
+- include given type in error message of IterableLikeToIterableTransformer #1057 
 
 
 
 <a name="deprecation"></a>  
 # Deprecation
-- we deprecated the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema; they will be removed with 0.18.0 => switch to expect
-- basically all expectation functions which did not follow the `to + infinitive` naming schema => see [migration](#migration) further below
- 
+- ErrorMessages enum entries which contained ASSERTION => use the replacement with EXPECTATION
+
 ## Deprecations with 0.18.0
 - we will deprecate all translation enum entries which do not follow the `to + infinitive` naming schema
 
@@ -59,6 +58,8 @@ Migration steps/pointers will be provided in the release notes as usual.
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
+- removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to expect
+
 - removed deprecated modules: atrium-core-robstoll, atrium-core-robstoll-lib, atrium-domain-builders (including ExpectBuilder) -- see https://github.com/robstoll/atrium/pull/856
 - removed deprecated functions/types which were scheduled to be removed with 0.17.0, i.a. ReporterFactory, RawString, collectForDifferentSubject -- see https://github.com/robstoll/atrium/pull/858 and https://github.com/robstoll/atrium/pull/859
 - not really a breaking change but just as info, we renamed core-api to core (as we no longer split core into api and implementation)
