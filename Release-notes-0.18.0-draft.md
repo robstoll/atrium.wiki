@@ -39,6 +39,9 @@
 <a name="deprecation"></a>  
 # Deprecation
 - ErrorMessages enum entries which contained ASSERTION => use the replacement with EXPECTATION
+- all Description...Assertion.kt => use use the replacement from Description...Expectatio.kt
+- DescriptionBasic.IS => use TO_BE instead
+- DescriptionBasic.IS_NOT => use NOT_TO_BE instead
 
 ## Deprecations with 0.18.0
 - we will deprecate all translation enum entries which do not follow the `to + infinitive` naming schema
@@ -59,6 +62,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 # Breaking Changes
 *Planned* (previously deprecated or announced)
 - removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to expect
+
 
 - removed deprecated modules: atrium-core-robstoll, atrium-core-robstoll-lib, atrium-domain-builders (including ExpectBuilder) -- see https://github.com/robstoll/atrium/pull/856
 - removed deprecated functions/types which were scheduled to be removed with 0.17.0, i.a. ReporterFactory, RawString, collectForDifferentSubject -- see https://github.com/robstoll/atrium/pull/858 and https://github.com/robstoll/atrium/pull/859
