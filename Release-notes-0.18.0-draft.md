@@ -33,18 +33,15 @@
 <a name="improvements"></a>  
 # Improvements
 - include given type in error message of IterableLikeToIterableTransformer #1057 
-
+- build against jdk 17
 
 
 <a name="deprecation"></a>  
 # Deprecation
 - ErrorMessages enum entries which contained ASSERTION => use the replacement with EXPECTATION
-- all Description...Assertion.kt => use use the replacement from Description...Expectatio.kt
+- all Description...Assertion.kt => use use the replacement from Description...Expectation.kt
 - DescriptionBasic.IS => use TO_BE instead
 - DescriptionBasic.IS_NOT => use NOT_TO_BE instead
-
-## Deprecations with 0.18.0
-- we will deprecate all translation enum entries which do not follow the `to + infinitive` naming schema
 
 ## Deprecations with 0.19.0
 We will make a major refactoring on core and logic level where we will:
@@ -52,7 +49,7 @@ We will make a major refactoring on core and logic level where we will:
 - re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.20.0)
 
 Those changes should not affect most Atrium users. It will affect you if you:
-- created own assertion function based on `assertionBuilder` or other types which are defined in core or logic. 
+- created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
 
 Migration steps/pointers will be provided in the release notes as usual.
@@ -61,7 +58,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to expect
+- removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to `expect`
 
 
 - removed deprecated modules: atrium-core-robstoll, atrium-core-robstoll-lib, atrium-domain-builders (including ExpectBuilder) -- see https://github.com/robstoll/atrium/pull/856
@@ -69,7 +66,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 - not really a breaking change but just as info, we renamed core-api to core (as we no longer split core into api and implementation)
 
 *Unplanned*
-- none this time
+- we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problem)
 
 ## Breaking Changes with 0.18.0
 First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
