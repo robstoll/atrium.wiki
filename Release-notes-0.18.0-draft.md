@@ -240,8 +240,7 @@ Please have a look at older release-notes in case you don't migrate from 0.12.0 
 <a name="sponsors"></a> 
 # Sponsors
 
-We would like to thank [Tegonal GmbH](https://www.tegonal.com) for sponsoring Support and PR-Review time.
-And also a big thank you for sponsoring some time to speed up the transition to the new to + infitive naming schema 🙃
+We would like to thank &nbsp; [![Tegonal GmbH](https://www.tegonal.com/assets/images/tegonal_text_logo_green.svg)](https://tegonal.com)   (Tegonal GmbH, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
 
 *Are you are using Atrium at work?* 
 
