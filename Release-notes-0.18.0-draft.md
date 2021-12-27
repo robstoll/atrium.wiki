@@ -42,6 +42,7 @@
 - all Description...Assertion.kt => use use the replacement from Description...Expectation.kt
 - DescriptionBasic.IS => use TO_BE instead
 - DescriptionBasic.IS_NOT => use NOT_TO_BE instead
+- maplike.contains.checkers.* => looks like they were introduced by accident, they will be removed with 0.19.0 without replacement
 
 ## Deprecations with 0.19.0
 We will make a major refactoring on core and logic level where we will:
@@ -66,10 +67,13 @@ Migration steps/pointers will be provided in the release notes as usual.
 - not really a breaking change but just as info, we renamed core-api to core (as we no longer split core into api and implementation)
 
 *Unplanned*
+- InOrderOnlyMatcher.addSingleEntryAssertion now expects a DescriptionIterableLikeExpectation instead of a DescriptionIterableAssertion => we guess this should not affect 99.999% of the users :laughing: 
+
+For next release (we first need to update gradle, and for gradle we need the new MPP plugin)
 - we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problem)
 
-## Breaking Changes with 0.18.0
-First of all, see deprecation above which will be removed with 0.18.0, some of them are breaking as well
+## Breaking Changes with 0.19.0
+First of all, see deprecation above which will be removed with 0.19.0, some of them are breaking as well
 
 - we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
 - we will rename files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
