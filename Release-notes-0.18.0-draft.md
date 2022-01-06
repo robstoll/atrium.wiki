@@ -14,7 +14,7 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-
+- aligned reporting to new `to + infinitive` schema
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -25,6 +25,7 @@
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
 - not a feature as such but more a recommendation. We started to split API files into XyExpectations.kt, XyFeatureExtractor.kt and XySubjectChangers.kt -- we think it will help to get the distinction between those three categories
+- add createAndAppend to AssertionContainer expecting Translatable #1061 
 
 <a name="fixes"></a>
 # Fixes
@@ -33,8 +34,9 @@
 <a name="improvements"></a>  
 # Improvements
 - include given type in error message of IterableLikeToIterableTransformer #1057 
-- build against jdk 17
-
+- add samples for optionalExpectations of api-fluent #917 => thanks to @timacosta
+- add samples for featureAssertions of api-fluent #648  => thanks to @iljakorneckis
+- add samples for Map.size to api-fluent and api-infix #1039 => thanks to @ashwini-desai
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -47,47 +49,43 @@
 - VISIT_COULD_NOT_EVALUATE_ASSERTIONS => will be removed without replacement
 
 ## Deprecations with 0.19.0
-We will make a major refactoring on core and logic level where we will:
-- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.21.0 at the latest)
-- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.20.0)
-
-Those changes should not affect most Atrium users. It will affect you if you:
+We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It will affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
 
 Migration steps/pointers will be provided in the release notes as usual.
 
+The following changes are planned:
+- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.21.0 at the latest)
+- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.20.0)
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
 - removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to `expect`
+- moved expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
+- renamed files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
 
+TODO
 
-- removed deprecated modules: atrium-core-robstoll, atrium-core-robstoll-lib, atrium-domain-builders (including ExpectBuilder) -- see https://github.com/robstoll/atrium/pull/856
-- removed deprecated functions/types which were scheduled to be removed with 0.17.0, i.a. ReporterFactory, RawString, collectForDifferentSubject -- see https://github.com/robstoll/atrium/pull/858 and https://github.com/robstoll/atrium/pull/859
-- not really a breaking change but just as info, we renamed core-api to core (as we no longer split core into api and implementation)
+- we will generate jdk 11 byte code (yes, we skip jdk8 as newer android versions support jdk11 byte code) an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk11) => might affect you in case you still generate jdk1.6 or jdk1.8 in tests as inlining will not work (jdk11 code cannot be inlined into jdk1.6 or jdk1.8)
+
 
 *Unplanned*
 - InOrderOnlyMatcher.addSingleEntryAssertion now expects a DescriptionIterableLikeExpectation instead of a DescriptionIterableAssertion => we guess this should not affect 99.999% of the users :laughing: 
 
-For next release (we first need to update gradle, and for gradle we need the new MPP plugin)
-- we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problem)
-
 ## Breaking Changes with 0.19.0
 First of all, see deprecation above which will be removed with 0.19.0, some of them are breaking as well
-
-- we will move expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
-- we will rename files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
-- we will generate jdk 11 byte code (yes, we skip jdk8 as newer android versions support jdk11 byte code) an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk11) => might affect you in case you still generate jdk1.6 or jdk1.8 in tests as inlining will not work (jdk11 code cannot be inlined into jdk1.6 or jdk1.8)
-
-## Breaking Changes with 0.19.0
-- BulletPointProvider will most likely use a BulletPointIdentifier from a different package
+- we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems)
 - might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.19.0
 
 ## Breaking Changes with 0.20.0
-- we will remove all deprecated ...Assertions as well as other deprecating stuff on the logic level.
+- BulletPointProvider will most likely use a BulletPointIdentifier from a different package
 
+## Breaking Changes with 0.21.0
+- we will remove all deprecated...Assertions.kt files in all APIs
+- we will remove all deprectead... files in the translation modules
+- we will remove all deprecated stuff on the logic/core level
 
 ## Breaking Changes with 1.0.0
 See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
