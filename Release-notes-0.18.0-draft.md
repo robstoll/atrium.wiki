@@ -49,6 +49,9 @@
 - VISIT_COULD_NOT_EVALUATE_ASSERTIONS => will be removed without replacement
 
 ## Deprecations with 0.19.0
+- we will switch to the new MPP plugin, could be we have to deprecate a few things in this context
+
+## Deprecations with 0.20.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It will affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
@@ -56,7 +59,7 @@ We will make a major refactoring on core and logic level. Those changes should n
 Migration steps/pointers will be provided in the release notes as usual.
 
 The following changes are planned:
-- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.21.0 at the latest)
+- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.22.0 at the latest)
 - re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.20.0)
 
 <a name="breaking-changes"></a>  
@@ -65,10 +68,7 @@ The following changes are planned:
 - removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to `expect`
 - moved expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
 - renamed files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
-
-TODO
-
-- we will generate jdk 11 byte code (yes, we skip jdk8 as newer android versions support jdk11 byte code) an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk11) => might affect you in case you still generate jdk1.6 or jdk1.8 in tests as inlining will not work (jdk11 code cannot be inlined into jdk1.6 or jdk1.8)
+- we will generate jdk 11 byte code (yes, we skip jdk8 as newer android versions support jdk11 byte code) an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk8) => might affect you in case you still generate jdk1.6 or jdk1.8 in tests as inlining will not work (jdk11 code cannot be inlined into jdk1.6 or jdk1.8)
 
 
 *Unplanned*
@@ -83,6 +83,9 @@ First of all, see deprecation above which will be removed with 0.19.0, some of t
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
 
 ## Breaking Changes with 0.21.0
+- no pre-seen for now
+
+## Breaking Changes with 0.22.0
 - we will remove all deprecated...Assertions.kt files in all APIs
 - we will remove all deprectead... files in the translation modules
 - we will remove all deprecated stuff on the logic/core level
