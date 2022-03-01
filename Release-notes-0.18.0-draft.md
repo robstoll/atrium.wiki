@@ -75,6 +75,7 @@ The following changes are planned:
 - added InAnyOrderOnlyReportingOptions to `inAnyOrder.only` => please re-compile
 - added InOrderOnlyReportingOptions and InAnyOrderOnlyReportingOptions to `inOrder.only.grouped` => please re-compile
 - InOrderOnlyMatcher.addSingleEntryAssertion now expects a DescriptionIterableLikeExpectation instead of a DescriptionIterableAssertion => we guess this should not affect 99.999% of the users :laughing: 
+- renamed WithInOrderOnlyReportingOptions.report to WithInOrderOnlyReportingOptions.options
 
 
 ## Breaking Changes with 0.19.0
