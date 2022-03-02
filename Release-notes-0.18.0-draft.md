@@ -47,6 +47,8 @@
 - maplike.contains.checkers.* => looks like they were introduced by accident, they will be removed with 0.19.0 without replacement
 - COULD_NOT_EVALUATE_DEFINED_ASSERTIONS => will be removed without replacement
 - VISIT_COULD_NOT_EVALUATE_ASSERTIONS => will be removed without replacement
+- InOrderOnlyReportingOptions.showOnlyFailingIfMoreElementsThan => use showOnlyFailingIfMoreElementsThan
+- InOrderOnlyReportingOptions.numberOfElementsInSummary => use maxNumberOfExpectedElementsForSummary
 
 ## Deprecations with 0.19.0
 - we will switch to the new MPP plugin, could be we have to deprecate a few things in this context
