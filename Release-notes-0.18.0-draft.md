@@ -15,6 +15,8 @@
 <a name="new-features-api"></a> 
 ## All APIs
 - aligned reporting to new `to + infinitive` schema
+- start error message with `I expected...` #1090
+- also add reportOptions to inAnyOrder.only #1094 
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -29,7 +31,7 @@
 
 <a name="fixes"></a>
 # Fixes
-- none this time
+- additional elements detected wrong for inAnyOrder.only #1103 
 
 <a name="improvements"></a>  
 # Improvements
@@ -37,6 +39,8 @@
 - add samples for optionalExpectations of api-fluent #917 => thanks to @timacosta
 - add samples for featureAssertions of api-fluent #648  => thanks to @iljakorneckis
 - add samples for Map.size to api-fluent and api-infix #1039 => thanks to @ashwini-desai
+- add samples for fun0Expectations also to api-infix #1044 => thanks to @Kushiro-C
+- generate jdk11 byte code instead of jdk1.6 (see breaking changes below for more details)
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -62,7 +66,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 
 The following changes are planned:
 - replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.22.0 at the latest)
-- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.20.0)
+- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.21.0)
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
@@ -89,11 +93,11 @@ First of all, see deprecation above which will be removed with 0.19.0, some of t
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
 
 ## Breaking Changes with 0.21.0
-- no pre-seen for now
+- not pre-seen for now
 
 ## Breaking Changes with 0.22.0
 - we will remove all deprecated...Assertions.kt files in all APIs
-- we will remove all deprectead... files in the translation modules
+- we will remove all deprecated... files in the translation modules
 - we will remove all deprecated stuff on the logic/core level
 
 ## Breaking Changes with 1.0.0
