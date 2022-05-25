@@ -14,7 +14,9 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- none this time
+- notToHaveElementsOrAny
+- notToHaveElementsOrAll
+- notToHaveElementsOrNone
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -41,7 +43,7 @@ TODO check
 - we will switch to the new MPP plugin, could be we have to deprecate a few things in this context
 
 ## Deprecations with 0.20.0
-We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It will affect you if you:
+We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
 
