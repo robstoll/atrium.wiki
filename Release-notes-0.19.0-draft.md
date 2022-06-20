@@ -85,10 +85,12 @@ TODO check
 
 ## Breaking Changes with 0.19.0
 First of all, see deprecation above which will be removed with 0.19.0, some of them are breaking as well
-- we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems)
+
 - might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.19.0
 
 ## Breaking Changes with 0.20.0
+- we will drop support for Kotlin 1.2 and fuse the api extensions for kotlin 1.3 into the normal api modules.
+- we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
 
 ## Breaking Changes with 0.21.0
