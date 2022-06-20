@@ -52,6 +52,7 @@ Migration steps/pointers will be provided in the release notes as usual.
 The following changes are planned:
 - replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.22.0 at the latest)
 - re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.21.0)
+- rename StringBuilder.appendln() to appendLine (to follow kotlin)
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
