@@ -59,18 +59,19 @@ The following changes are planned:
 *Planned* (previously deprecated or announced)
 - removed COULD_NOT_EVALUATE_DEFINED_ASSERTIONS => will be removed without replacement
 - removed VISIT_COULD_NOT_EVALUATE_ASSERTIONS => will be removed without replacement
-- removed ch.tutteli.atrium.logic.creating.basic.contains.creators.impl.ContainsAssertionCreator#getDescriptionContains => use descriptionToContain
-
+- removed ContainsAssertionCreator#getDescriptionContains => use descriptionToContain
+- removed InOrderOnlyReportingOptions.showOnlyFailingIfMoreElementsThan => use showOnlyFailingIfMoreElementsThan
+- removed InOrderOnlyReportingOptions.numberOfElementsInSummary => use maxNumberOfExpectedElementsForSummary
+- removed ErrorMessages enum entries which contained ASSERTION
 
 TODO check
-- removed ErrorMessages enum entries which contained ASSERTION
+
 - all Description...Assertion.kt => use use the replacement from Description...Expectation.kt
 - DescriptionBasic.IS => use TO_BE instead
 - DescriptionBasic.IS_NOT => use NOT_TO_BE instead
 - maplike.contains.checkers.* => looks like they were introduced by accident, they will be removed with 0.19.0 without replacement
 
-- InOrderOnlyReportingOptions.showOnlyFailingIfMoreElementsThan => use showOnlyFailingIfMoreElementsThan will be removed with 0.19.0
-- InOrderOnlyReportingOptions.numberOfElementsInSummary => use maxNumberOfExpectedElementsForSummary will be removed with 0.19.0
+
 
 - removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to `expect`
 - moved expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
