@@ -59,6 +59,7 @@ The following changes are planned:
 *Planned* (previously deprecated or announced)
 - removed COULD_NOT_EVALUATE_DEFINED_ASSERTIONS => will be removed without replacement
 - removed VISIT_COULD_NOT_EVALUATE_ASSERTIONS => will be removed without replacement
+- removed ch.tutteli.atrium.logic.creating.basic.contains.creators.impl.ContainsAssertionCreator#getDescriptionContains => use descriptionToContain
 
 
 TODO check
