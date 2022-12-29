@@ -47,8 +47,9 @@
 - rewrite misc/tools/atrium-js-sample-test/build.gradle to build.gradle.kts #1160 => thanks to @femialaka
 - rewrite misc/tools/atrium-samples-test/build.gradle to build.gradle.kts #1161 => thanks to @Stexxe
 - add ResultExpectationSamples also to api-infix #1157 
- add samples for iterableSubjectChangers to api-fluent and api-infix #1038 => thanks to @simonNozaki 
+- add samples for iterableSubjectChangers to api-fluent and api-infix #1038 => thanks to @simonNozaki 
 - add samples for sequenceSubjectChangers also to api-infix #1046 => thanks to @JordanllHarper
+- Redo Build Logic #744 
 
 <a name="deprecation"></a>  
 # Deprecation
