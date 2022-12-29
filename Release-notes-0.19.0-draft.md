@@ -17,6 +17,7 @@
 - notToHaveElementsOrAny
 - notToHaveElementsOrAll
 - notToHaveElementsOrNone
+- deprecate ChronoZonedDateTime.toBeLessThan etc. #709 => thanks to @JordanllHarper 
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -34,7 +35,20 @@
 
 <a name="improvements"></a>  
 # Improvements
-- none this time
+- Hint not to contain #1156 
+- migrate DescriptiveWithBasedOnSubjectSpec from spek to kotest #1194 => thanks to @jakubriegel
+- migrate BulletPointProviderSpec from spek to kotest #1195 => thanks to @jakubriegel
+- migrate AtriumErrorSpec from spek to kotest #1196 => thanks to @jakubriegel
+- migrate AdjustStackSpec from spek to kotest #1201 => thanks to @Dark-Knight11
+- migrate TextSpec from spek to kotest #1197 => thanks to @Dark-Knight11
+- migrate fluent-en_GB SmokeTest from spek to kotest #1202 => thanks to @Dark-Knight11
+- rewrite readme-examples/build.gradle to build.gradle.kts #1159 => thanks to @jakubriegel
+- Added SequenceSubjectChangerSamples.kt with samples #1179 => thanks to @JordanllHarper
+- rewrite misc/tools/atrium-js-sample-test/build.gradle to build.gradle.kts #1160 => thanks to @femialaka
+- rewrite misc/tools/atrium-samples-test/build.gradle to build.gradle.kts #1161 => thanks to @Stexxe
+- add ResultExpectationSamples also to api-infix #1157 
+ add samples for iterableSubjectChangers to api-fluent and api-infix #1038 => thanks to @simonNozaki 
+- add samples for sequenceSubjectChangers also to api-infix #1046 => thanks to @JordanllHarper
 
 <a name="deprecation"></a>  
 # Deprecation
