@@ -52,11 +52,12 @@
 
 <a name="deprecation"></a>  
 # Deprecation
-
-TODO check
-- we will switch to the new MPP plugin, could be we have to deprecate a few things in this context
+- none this itme
 
 ## Deprecations with 0.20.0
+- we will drop the support for internationalization, all functions involving Translatable will be deprected
+
+## Deprecations wiht 0.21.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
@@ -64,8 +65,8 @@ We will make a major refactoring on core and logic level. Those changes should n
 Migration steps/pointers will be provided in the release notes as usual.
 
 The following changes are planned:
-- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.22.0 at the latest)
-- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.21.0)
+- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.23.0 at the latest)
+- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.22.0)
 - rename StringBuilder.appendln() to appendLine (to follow kotlin)
 
 <a name="breaking-changes"></a>  
@@ -77,14 +78,7 @@ The following changes are planned:
 - removed InOrderOnlyReportingOptions.showOnlyFailingIfMoreElementsThan => use showOnlyFailingIfMoreElementsThan
 - removed InOrderOnlyReportingOptions.numberOfElementsInSummary => use maxNumberOfExpectedElementsForSummary
 - removed ErrorMessages enum entries which contained ASSERTION
-
-TODO check
-
-- all Description...Assertion.kt => use use the replacement from Description...Expectation.kt
-- DescriptionBasic.IS => use TO_BE instead
-- DescriptionBasic.IS_NOT => use NOT_TO_BE instead
-- maplike.contains.checkers.* => looks like they were introduced by accident, they will be removed with 0.19.0 without replacement
-
+- removed maplike.contains.checkers.* => looks like they were introduced by accident, removed without replacement
 
 
 - removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to `expect`
@@ -100,23 +94,20 @@ TODO check
 - renamed WithInOrderOnlyReportingOptions.report to WithInOrderOnlyReportingOptions.options
 
 
-## Breaking Changes with 0.19.0
-First of all, see deprecation above which will be removed with 0.19.0, some of them are breaking as well
-
-- might be that we need to change package names which is a binary and source backward compatibility break in case we switch to the new Kotlin MPP plugin with 0.19.0
-
 ## Breaking Changes with 0.20.0
 - we will drop support for Kotlin 1.2 and fuse the api extensions for kotlin 1.3 into the normal api modules.
-- we drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17
-- BulletPointProvider will most likely use a BulletPointIdentifier from a different package
+- we will drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17
+- we will drop support for translating the output
+- we will remove all deprecated...Assertions.kt files in all APIs
+- we will remove all deprecated stuff on the logic/core level
+- we will remove all deprecated... files in the translation modules
+
 
 ## Breaking Changes with 0.21.0
-- not pre-seen for now
+- BulletPointProvider will most likely use a BulletPointIdentifier from a different package
+- we might drop support for kotlin 1.3
 
 ## Breaking Changes with 0.22.0
-- we will remove all deprecated...Assertions.kt files in all APIs
-- we will remove all deprecated... files in the translation modules
-- we will remove all deprecated stuff on the logic/core level
 
 ## Breaking Changes with 1.0.0
 See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
@@ -126,14 +117,14 @@ See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadm
 
 Use the ReplaceWith in the corresponding `@Deprecated` annotations.
 
-Please have a look at older release-notes in case you don't migrate from 0.17.0
+Please have a look at older release-notes in case you don't migrate from 0.18.0
 
 <a name="sponsors"></a> 
 # Sponsors
 
-We would like to thank &nbsp; [![Tegonal GmbH](https://www.tegonal.com/assets/images/tegonal_text_logo_green.svg)](https://tegonal.com)   (Tegonal GmbH, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
+We would like to thank &nbsp; [![Tegonal CooperativeH](https://www.tegonal.com/assets/images/tegonal_text_logo_green.svg)](https://tegonal.com)   (Tegonal Genossenschaft, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
 
-*Are you are using Atrium at work?* 
+*Are you using Atrium at work?* 
 
 Please consider to support the project as well by:
 - sponsoring [robstoll](https://github.com/sponsors/robstoll) (Author and main contributor)
