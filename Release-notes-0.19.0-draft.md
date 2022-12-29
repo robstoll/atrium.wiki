@@ -80,19 +80,8 @@ The following changes are planned:
 - removed ErrorMessages enum entries which contained ASSERTION
 - removed maplike.contains.checkers.* => looks like they were introduced by accident, removed without replacement
 
-
-- removed the pre-defined assertion verbs `assert` and `assertThat` as they do not fit the to + infinitive naming schema => switch to `expect`
-- moved expectation functions already following the `to + infinitive` convention from ...Assertions.kt to the corresponding ...Expectations.kt file which is a binary breaking change => please re-compile your sources
-- renamed files named charSequence/iterableLike/mapLikeContains... to charSequence/iterableLike/mapLikeToContain which is a binary breaking change => please re-compile your sources
-- we will generate jdk 11 byte code (yes, we skip jdk8 as newer android versions support jdk11 byte code) an no longer jdk1.6 (and thus also rely on Kotlin's stlib-jdk8) => might affect you in case you still generate jdk1.6 or jdk1.8 in tests as inlining will not work (jdk11 code cannot be inlined into jdk1.6 or jdk1.8)
-
-
 *Unplanned*
-- added InAnyOrderOnlyReportingOptions to `inAnyOrder.only` => please re-compile
-- added InOrderOnlyReportingOptions and InAnyOrderOnlyReportingOptions to `inOrder.only.grouped` => please re-compile
-- InOrderOnlyMatcher.addSingleEntryAssertion now expects a DescriptionIterableLikeExpectation instead of a DescriptionIterableAssertion => we guess this should not affect 99.999% of the users :laughing: 
-- renamed WithInOrderOnlyReportingOptions.report to WithInOrderOnlyReportingOptions.options
-
+- none this time
 
 ## Breaking Changes with 0.20.0
 - we will drop support for Kotlin 1.2 and fuse the api extensions for kotlin 1.3 into the normal api modules.
