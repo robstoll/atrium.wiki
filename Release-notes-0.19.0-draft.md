@@ -122,7 +122,7 @@ Please have a look at older release-notes in case you don't migrate from 0.18.0
 <a name="sponsors"></a> 
 # Sponsors
 
-We would like to thank &nbsp; [![Tegonal CooperativeH](https://www.tegonal.com/assets/images/tegonal_text_logo_green.svg)](https://tegonal.com)   (Tegonal Genossenschaft, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
+We would like to thank &nbsp; [![Tegonal Genossenschaft](https://www.tegonal.com/assets/images/tegonal_text_logo_green.svg)](https://tegonal.com)   (Tegonal Cooperative, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
 
 *Are you using Atrium at work?* 
 
