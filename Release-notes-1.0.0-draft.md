@@ -19,7 +19,7 @@
 - notToHaveElementsOrNone
 - deprecate ChronoZonedDateTime.toBeLessThan etc. #709 => thanks to @JordanllHarper
 - add asLocalDate for java.util.Date #1285 => thanks to @sajalverma17
-- 
+
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -38,6 +38,26 @@
 <a name="improvements"></a>  
 # Improvements
 - Hint not to contain #1156 
+
+build
+
+- Redo Build Logic #744 (update MPP plugins from old to new plugins)
+- rewrite readme-examples/build.gradle to build.gradle.kts #1159 => thanks to @jakubriegel
+- rewrite misc/tools/atrium-js-sample-test/build.gradle to build.gradle.kts #1160 => thanks to @femialaka
+- rewrite misc/tools/atrium-samples-test/build.gradle to build.gradle.kts #1161 => thanks to @Stexxe
+- rewrite the root build.gradle to build.gradle.kts and update tutteli-gradle-plugin
+- update to new dokka plugin #641 
+- Builds take too long #971 
+
+samples
+
+- Added SequenceSubjectChangerSamples.kt with samples #1179 => thanks to @JordanllHarper
+- add ResultExpectationSamples also to api-infix #1157 
+- add samples for iterableSubjectChangers to api-fluent and api-infix #1038 => thanks to @simonNozaki 
+- add samples for sequenceSubjectChangers also to api-infix #1046 => thanks to @JordanllHarper
+
+migrations
+
 - migrate DescriptiveWithBasedOnSubjectSpec from spek to kotest #1194 => thanks to @jakubriegel 
 - migrate BulletPointProviderSpec from spek to kotest #1195 => thanks to @jakubriegel
 - migrate AtriumErrorSpec from spek to kotest #1196 => thanks to @jakubriegel
@@ -47,28 +67,20 @@
 
 Sadly, we had to move back to Spek for the moment as kotest is buggy in terms of the JS platform. Kotlin-test (i.e. all samples) where no longer run as soon as kotest was specified as dependency
 
-- Redo Build Logic #744 (update MPP plugins from old to new plugins)
-- rewrite readme-examples/build.gradle to build.gradle.kts #1159 => thanks to @jakubriegel
-- rewrite misc/tools/atrium-js-sample-test/build.gradle to build.gradle.kts #1160 => thanks to @femialaka
-- rewrite misc/tools/atrium-samples-test/build.gradle to build.gradle.kts #1161 => thanks to @Stexxe
-- rewrite the root build.gradle to build.gradle.kts and update tutteli-gradle-plugin
-- update to new dokka plugin #641 
-- Builds take too long #971 
-- Added SequenceSubjectChangerSamples.kt with samples #1179 => thanks to @JordanllHarper
-
-- add ResultExpectationSamples also to api-infix #1157 
-- add samples for iterableSubjectChangers to api-fluent and api-infix #1038 => thanks to @simonNozaki 
-- add samples for sequenceSubjectChangers also to api-infix #1046 => thanks to @JordanllHarper
-
 
 <a name="deprecation"></a>  
 # Deprecation
-- none this itme
+- none this time
 
-## Deprecations with 0.20.0
-- we will drop the support for internationalization, all functions involving Translatable will be deprected
+## Deprecations with 1.1.0
+- we will drop the support for internationalization with 1.2.0, all functions involving Translatable will be deprecated in v1.1.0
+- we will rename the package `ch.tutteli.atrium.api.fluent.en_GB.creating.charsequence.contains` to charsequence.toCtonain` and thus deprecated the existing packages (will be dropped with 1.5.0 latest) -- same same for the infix API
+- same same for iterable.toContain (fluent and infix API)
+- we will drop support for Kotlin 1.2 and deprecate the package ch.tutteli.atrium.api.fluent.en_GB.kotlin_1_3 as we move the functions to 
+  ch.tutteli.atrium.api.fluent.en_GB (same same for infix)
+- might be we drop `en_GB` from package names as 
 
-## Deprecations wiht 0.21.0
+## Deprecations with 1.2.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
@@ -76,8 +88,8 @@ We will make a major refactoring on core and logic level. Those changes should n
 Migration steps/pointers will be provided in the release notes as usual.
 
 The following changes are planned:
-- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 0.23.0 at the latest)
-- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 0.22.0)
+- replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 1.5.0 at the latest)
+- re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 1.3.0)
 - rename StringBuilder.appendln() to appendLine (to follow kotlin)
 
 <a name="breaking-changes"></a>  
@@ -90,9 +102,10 @@ The following changes are planned:
 - removed InOrderOnlyReportingOptions.numberOfElementsInSummary => use maxNumberOfExpectedElementsForSummary
 - removed ErrorMessages enum entries which contained ASSERTION
 - removed maplike.contains.checkers.* => looks like they were introduced by accident, removed without replacement
+- removed all deprecated function/classes/interfaces/translations etc. which were marked to be removed with 1.0.0 latest
 
 *Unplanned*
-- none this time
+- not really a breaking change but we already removed en_GB from artifact names. 
 
 ## Breaking Changes with 0.20.0
 - we will drop support for Kotlin 1.2 and fuse the api extensions for kotlin 1.3 into the normal api modules.
