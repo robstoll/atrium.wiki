@@ -19,6 +19,7 @@
 - notToHaveElementsOrNone
 - deprecate ChronoZonedDateTime.toBeLessThan etc. #709 => thanks to @JordanllHarper
 - add asLocalDate for java.util.Date #1285 => thanks to @sajalverma17
+- undeprecate nested `expect` in preparation of #1330
 
 
 ## api-fluent-en_GB
@@ -37,7 +38,7 @@
 
 <a name="improvements"></a>  
 # Improvements
-- Hint not to contain #1156 
+- Hint for `not to contain` #1156 
 
 build
 
