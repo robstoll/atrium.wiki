@@ -78,7 +78,8 @@ Sadly, we had to move back to Spek for the moment as kotest is buggy in terms of
 - same same for iterable.toContain (fluent and infix API)
 - we will drop support for Kotlin 1.2 and deprecate the package ch.tutteli.atrium.api.fluent.en_GB.kotlin_1_3 as we move the functions to 
   ch.tutteli.atrium.api.fluent.en_GB (same same for infix)
-- might be we drop `en_GB` from package names as 
+- might be we drop `en_GB` from package names
+- might be we move BulletPointProvider to another package
 
 ## Deprecations with 1.2.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
@@ -114,13 +115,8 @@ The following changes are planned:
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
 
 ## Breaking Changes with 1.2.0
+- we might drop support for kotlin 1.3 (if not already in 1.1.0)
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
-- we might drop support for kotlin 1.3
-
-## Breaking Changes with 0.22.0
-
-## Breaking Changes with 1.0.0
-See [atrium-roadmap -> Milestone 1.0.0](https://github.com/robstoll/atrium-roadmap/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A1.0.0+)
 
 <a name="migration"></a>
 # Migrating deprecated functionality
