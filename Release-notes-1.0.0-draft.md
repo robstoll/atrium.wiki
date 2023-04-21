@@ -17,7 +17,7 @@
 - notToHaveElementsOrAny
 - notToHaveElementsOrAll
 - notToHaveElementsOrNone
-- deprecate ChronoZonedDateTime.toBeLessThan etc. #709 => thanks to @JordanllHarper
+- deprecate ChronoZonedDateTime.toBeLessThan etc. in favour of isBefore etc. #709 => thanks to @JordanllHarper
 - add asLocalDate for java.util.Date #1285 => thanks to @sajalverma17
 - undeprecate nested `expect` in preparation of #1330
 
