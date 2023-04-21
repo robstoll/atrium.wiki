@@ -107,16 +107,13 @@ The following changes are planned:
 *Unplanned*
 - not really a breaking change but we already removed en_GB from artifact names. 
 
-## Breaking Changes with 0.20.0
-- we will drop support for Kotlin 1.2 and fuse the api extensions for kotlin 1.3 into the normal api modules.
+## Breaking Changes with 1.1.0
+- we will drop support for Kotlin 1.2 (might even drop support for kotlin 1.3)
 - we will drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17
-- we will drop support for translating the output
-- we will remove all deprecated...Assertions.kt files in all APIs
-- we will remove all deprecated stuff on the logic/core level
-- we will remove all deprecated... files in the translation modules
+- we will drop support for translating the output - API will persist until 1.2.0 but we might already only use UsingDefaultTranslator
+- we might introduce interface groups for ReporterBuilder - binary compatibility break
 
-
-## Breaking Changes with 0.21.0
+## Breaking Changes with 1.2.0
 - BulletPointProvider will most likely use a BulletPointIdentifier from a different package
 - we might drop support for kotlin 1.3
 
