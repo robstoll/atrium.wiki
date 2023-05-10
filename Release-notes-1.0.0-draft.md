@@ -19,6 +19,7 @@
 - notToHaveElementsOrNone
 - deprecate ChronoZonedDateTime.toBeLessThan etc. in favour of isBefore etc. #709 => thanks to @JordanllHarper
 - add asLocalDate for java.util.Date #1285 => thanks to @sajalverma17
+- add asLocalDateTime for java.util.Date #1286 => thanks to @Jujusp
 - undeprecate nested `expect` in preparation of #1330
 
 
@@ -35,6 +36,7 @@
 <a name="fixes"></a>
 # Fixes
 - stackBacktrace is removed in JS when the NoOpAtriumErrorAdjuster is used #1383 
+- Kotlin bug Result unwrapping affects Atrium #1234 => thanks to @JordanllHarper
 
 <a name="improvements"></a>  
 # Improvements
