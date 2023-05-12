@@ -114,6 +114,8 @@ The following changes are planned:
 
 ## Breaking Changes with 1.1.0
 - we will drop support for Kotlin 1.2 (might even drop support for kotlin 1.3)
+- we will switch from LEGACY compiler backend to IR backend for JS
+- we will use the IR compiler backend for JVM
 - we will drop support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17
 - we will drop support for translating the output - API will persist until 1.2.0 but we might already only use UsingDefaultTranslator
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
