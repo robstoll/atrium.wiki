@@ -36,11 +36,12 @@
 <a name="fixes"></a>
 # Fixes
 - stackBacktrace is removed in JS when the NoOpAtriumErrorAdjuster is used #1383 
-- Kotlin bug Result unwrapping affects Atrium #1234 => thanks to @JordanllHarper
+- Kotlin (1.4, 1.5) bug: Result unwrapping affects Atrium #1234 => thanks to @JordanllHarper
 
 <a name="improvements"></a>  
 # Improvements
-- Hint for `not to contain` #1156 
+- Hint for `not to contain` #1156
+-  Add icon for JetBrains IDEA / Toolbox #1434 => thanks @vlsi for the idea
 
 build
 
