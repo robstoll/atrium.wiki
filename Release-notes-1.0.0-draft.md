@@ -42,6 +42,7 @@
 # Improvements
 - Hint for `not to contain` #1156
 -  Add icon for JetBrains IDEA / Toolbox #1434 => thanks @vlsi for the idea
+- added a version switcher to the Code Documentation: https://docs.atriumlib.org and and out-of-date warning
 
 build
 
