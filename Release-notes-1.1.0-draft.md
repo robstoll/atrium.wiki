@@ -14,13 +14,7 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- notToHaveElementsOrAny
-- notToHaveElementsOrAll
-- notToHaveElementsOrNone
-- deprecate ChronoZonedDateTime.toBeLessThan etc. in favour of isBefore etc. #709 => thanks to @JordanllHarper
-- add asLocalDate for java.util.Date #1285 => thanks to @sajalverma17
-- add asLocalDateTime for java.util.Date #1286 => thanks to @Jujusp
-- undeprecate nested `expect` in preparation of #1330
+- none this time
 
 
 ## api-fluent-en_GB
@@ -35,43 +29,11 @@
 
 <a name="fixes"></a>
 # Fixes
-- stackBacktrace is removed in JS when the NoOpAtriumErrorAdjuster is used #1383 
-- Kotlin (1.4, 1.5) bug: Result unwrapping affects Atrium #1234 => thanks to @JordanllHarper
+- none this time
 
 <a name="improvements"></a>  
 # Improvements
-- Hint for `not to contain` #1156
-- Add icon for JetBrains IDEA / Toolbox #1434 => thanks @vlsi for the idea
-- Add a version switcher to the Code Documentation: https://docs.atriumlib.org and and out-of-date warning
-
-build
-
-- Redo Build Logic #744 (update MPP plugins from old to new plugins)
-- rewrite readme-examples/build.gradle to build.gradle.kts #1159 => thanks to @jakubriegel
-- rewrite misc/tools/atrium-js-sample-test/build.gradle to build.gradle.kts #1160 => thanks to @femialaka
-- rewrite misc/tools/atrium-samples-test/build.gradle to build.gradle.kts #1161 => thanks to @Stexxe
-- rewrite the root build.gradle to build.gradle.kts and update tutteli-gradle-plugin
-- update to new dokka plugin #641 
-- Builds take too long #971 
-
-samples
-
-- Added SequenceSubjectChangerSamples.kt with samples #1179 => thanks to @JordanllHarper
-- add ResultExpectationSamples also to api-infix #1157 
-- add samples for iterableSubjectChangers to api-fluent and api-infix #1038 => thanks to @simonNozaki 
-- add samples for sequenceSubjectChangers also to api-infix #1046 => thanks to @JordanllHarper
-
-migrations
-
-- migrate DescriptiveWithBasedOnSubjectSpec from spek to kotest #1194 => thanks to @jakubriegel 
-- migrate BulletPointProviderSpec from spek to kotest #1195 => thanks to @jakubriegel
-- migrate AtriumErrorSpec from spek to kotest #1196 => thanks to @jakubriegel
-- migrate AdjustStackSpec from spek to kotest #1201 => thanks to @Dark-Knight11
-- migrate TextSpec from spek to kotest #1197 => thanks to @Dark-Knight11
-- migrate fluent-en_GB SmokeTest from spek to kotest #1202 => thanks to @Dark-Knight11
-
-Sadly, we had to move back to Spek for the moment as kotest is buggy in terms of the JS platform. Kotlin-test (i.e. all samples) where no longer run as soon as kotest was specified as dependency
-
+- none this time
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -101,17 +63,10 @@ The following changes are planned:
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- removed COULD_NOT_EVALUATE_DEFINED_ASSERTIONS => will be removed without replacement
-- removed VISIT_COULD_NOT_EVALUATE_ASSERTIONS => will be removed without replacement
-- removed ContainsAssertionCreator#getDescriptionContains => use descriptionToContain
-- removed InOrderOnlyReportingOptions.showOnlyFailingIfMoreElementsThan => use showOnlyFailingIfMoreElementsThan
-- removed InOrderOnlyReportingOptions.numberOfElementsInSummary => use maxNumberOfExpectedElementsForSummary
-- removed ErrorMessages enum entries which contained ASSERTION
-- removed maplike.contains.checkers.* => looks like they were introduced by accident, removed without replacement
-- removed all deprecated function/classes/interfaces/translations etc. which were marked to be removed with 1.0.0 latest
+- none this time
 
 *Unplanned*
-- not really a breaking change but we already removed en_GB from artifact names. 
+- shouldn't break code but we have restricted the upper-bound of `E` in `Expect<Optional<E>>` to `Any` because `Optional.get` is annotated with `NotNull`. 
 
 ## Breaking Changes with 1.1.0
 - we will drop support for Kotlin 1.2 (might even drop support for kotlin 1.3)
