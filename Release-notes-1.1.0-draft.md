@@ -63,7 +63,8 @@ The following changes are planned:
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- none this time
+- Dropped the support for Kotlin 1.2 and Kotlin 1.4 (we emit languageLevel = 1.4, should still be consumable by Kotlin 1.3 as long as we don't use a feature which was introduced with Kotlin 1.4 -- no guarantee).
+
 
 *Unplanned*
 - shouldn't break code but we have restricted the upper-bound of `E` in `Expect<Optional<E>>` to `Any` because `Optional.get` is annotated with `NotNull`. 
