@@ -9,6 +9,8 @@
 - [Migrating deprecated functionality](#migration)
 - [Sponsors](#sponsors)
 
+**Full Changelog**: https://github.com/tegonal/gt/compare/v1.0.0...v1.1.0
+
 <a name="new-features"></a>
 # New Features
 
@@ -41,7 +43,7 @@
 <a name="deprecation"></a>  
 # Deprecation
 - kotlin_1_3 extension
-- 
+- the translation modules
 
 ## Deprecations with 1.1.0
 - we will drop the support for internationalization with 1.2.0, all functions involving Translatable will be deprecated in v1.1.0
