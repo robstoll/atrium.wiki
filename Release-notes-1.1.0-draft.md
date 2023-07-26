@@ -42,35 +42,34 @@
 
 <a name="deprecation"></a>  
 # Deprecation
-- kotlin_1_3 extension
-- the translation modules
+- deprecated Kotlin 1.3 support, i.e. deprecated the package ch.tutteli.atrium.api.fluent.en_GB.kotlin_1_3  => we moved the functions to 
+  ch.tutteli.atrium.api.fluent.en_GB (same same for infix), use those instead
 
-## Deprecations with 1.1.0
-- we will drop the support for internationalization with 1.2.0, all functions involving Translatable will be deprecated in v1.1.0
 
-- same same for iterable.toContain (fluent and infix API)
-- we will drop support for Kotlin 1.2 and deprecate the package ch.tutteli.atrium.api.fluent.en_GB.kotlin_1_3 as we move the functions to 
-  ch.tutteli.atrium.api.fluent.en_GB (same same for infix)
-- might be we drop `en_GB` from package names
-- might be we move BulletPointProvider to another package
+## Deprecations with 1.2.0
+- rename StringBuilder.appendln() to appendLine (to follow kotlin)
 
 ## Deprecations with 1.3.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
+- we will drop the support for internationalization with 1.4.0, all functions involving Translatable will be deprecated in v1.3.0
+- might be we drop `en_GB` from package names
+- might be we move BulletPointProvider to another package
 
 Migration steps/pointers will be provided in the release notes as usual.
 
 The following changes are planned:
 - replace `Assertion` with `Proof` and along with it rename many types incorporating Assertion in its name or in its package's name => we will remove Assertion and co. with 1.5.0 at the latest)
 - re-write reporting entirely, a lot of types in `ch.tutteli.atrium.reporting` will be affected (could be we move this to 1.3.0)
-- rename StringBuilder.appendln() to appendLine (to follow kotlin)
+
 
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
+- dropped support for Kotlin 1.2
+- support for Kotlin 1.3 is deprecated and will be dropped with Atrium v1.2.0 (we emit languageLevel = 1.4, should still be consumable by Kotlin 1.3 as long as we don't use a feature which was introduced with Kotlin 1.4 -- no guarantee though)
 - use the IR compiler backend for JVM
-- dropped the support for Kotlin 1.2 and Kotlin 1.3 (we emit languageLevel = 1.4, should still be consumable by Kotlin 1.3 as long as we don't use a feature which was introduced with Kotlin 1.4 -- no guarantee).
 - dropped the support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17)
 
 *Unplanned*
@@ -78,9 +77,9 @@ The following changes are planned:
 
 ## Breaking Changes with 1.2.0
 - we will switch from LEGACY compiler backend to IR backend for JS
-- we will drop support for translating the output - API will persist until 1.2.0 but we might already only use UsingDefaultTranslator
+- we will drop support for translating the output - API will persist until 1.3.0 but we might already only use UsingDefaultTranslator
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
-- we drop the kotlin_1_3 extension
+- we drop the kotlin_1_3 extension which was deprecated with Atrium 1.1.0
 - BulletPointProvider might use a BulletPointIdentifier from a different package
 
 <a name="migration"></a>
