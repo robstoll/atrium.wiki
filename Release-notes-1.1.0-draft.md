@@ -16,7 +16,7 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- none this time
+- `CharSequence.toContain....matchFor(Regex)` as replacement for `...regex(Regex)`
 
 
 ## api-fluent-en_GB
@@ -44,7 +44,7 @@
 # Deprecation
 - deprecated Kotlin 1.3 support, i.e. deprecated the package ch.tutteli.atrium.api.fluent.en_GB.kotlin_1_3  => we moved the functions to 
   ch.tutteli.atrium.api.fluent.en_GB (same same for infix), use those instead
-
+- `CharSequence.toContain....regex(Regex)` => use `...matchFor(Regex)`
 
 ## Deprecations with 1.2.0
 - rename StringBuilder.appendln() to appendLine (to follow kotlin)
