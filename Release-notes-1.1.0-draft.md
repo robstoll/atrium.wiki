@@ -74,6 +74,7 @@ The following changes are planned:
 
 *Unplanned*
 - was planned to be deprecated but Windows was in the way due to its case-insensitive file system: we renamed the package `ch.tutteli.atrium.api.fluent.en_GB.creating.charsequence.contains` to charsequence.toCtonain` but dropped the old instead of deprecation -- same same for the infix API => this is a binary backward-compatibility break, please re-compile
+- renamed parameter name of `CharSequence... the keyValues` from keyValues to entries since `keyValues` is deprecated in favour of `entries`. We don't expect that people are using named parameters with the infix API (as they disallow to use a function as infix call). But in cas you do, then please give feedback.
 
 ## Breaking Changes with 1.2.0
 - we will switch from LEGACY compiler backend to IR backend for JS
