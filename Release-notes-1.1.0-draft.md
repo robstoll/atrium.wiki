@@ -52,7 +52,8 @@
 - samples for Map.toContain....entry #1555 => thanks to @danherrera
 - samples for Map.toContain....entries #1556 => thanks to @danherrera
 - samples for Map.toContain....entriesOf #1557 => thanks to @danherrera
-- add JVM kotest sample project #1325 => thans to @ReccaFlames
+- add Map.toContain... infix samples #1567 => thanks to @danherrera
+- add JVM kotest sample project #1325 => thanks to @ReccaFlames
 - use kotlin 1.8.21 but api/languageLevel 1.4 #1454 (except for the kotlin 1.3 module)
 - update to gradle 8.1.1 #1455 
 - rewrite build to build-logic #1465 => big thanks to @vlsi for the idea and most of the work
