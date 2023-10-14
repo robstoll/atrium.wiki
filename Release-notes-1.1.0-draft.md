@@ -9,15 +9,16 @@
 - [Migrating deprecated functionality](#migration)
 - [Sponsors](#sponsors)
 
-**Full Changelog**: https://github.com/tegonal/gt/compare/v1.0.0...v1.1.0
+**Full Changelog**: https://github.com/robstoll/atrium/compare/v1.0.0...v1.1.0
 
 <a name="new-features"></a>
 # New Features
 
 <a name="new-features-api"></a> 
 ## All APIs
-- `CharSequence.toContain....matchFor(Regex)` as replacement for `...regex(Regex)`
-
+- `CharSequence.toContain....matchFor(Regex)` as replacement for `...regex(Regex)` #1499 
+- Add notToBeAnInstanceOf #1400 => thanks to @AncutaIoan
+- introduce expectGrouped (ExpectGrouping) and group #1560 => see [data-driven testing](https://github.com/robstoll/atrium/tree/v1.1.0/README.md#data-driven-testing) for examples and explanation
 
 ## api-fluent-en_GB
 - no fluent only additions this time
@@ -35,10 +36,22 @@
 
 <a name="improvements"></a>  
 # Improvements
-- use kotlin 1.8.21 but api/languageLevel 1.4 #1454 
+- also discourage the usage of notToEqual in case of nullable BigDecimal #1507 
+- use kotlin 1.8.21 but api/languageLevel 1.4 #1454 (except for the kotlin 1.3 module)
 - update to gradle 8.1.1 #1455 
 - rewrite build to build-logic #1465 => big thanks to @vlsi for the idea and most of the work
 - [typo fixed in README.md](https://github.com/robstoll/atrium/pull/1472) => thanks to @jufickel-b 
+- restrict E in Expect<Optional<E>>.toBePresent to : Any #1509 => thanks to @Nikos-Tsiougranas 
+- add samples for BigDecimal expectation functions in api-infix #1505 => thanks to @VarunEnishetty 
+- samples for CharSequence.toContain.atMost #1517 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain.atLeast.butAtMost #1515 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain.atMost #1517 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain.exactly #1516 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain...value #1520 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain...values #1519 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain...regex/matchFor #1521 => thanks to @Nikos-Tsiougranas 
+- samples for CharSequence.toContain...elementsOf #1522 => thanks to @Nikos-Tsiougranas 
+- add JVM kotest sample project #1325 => thans to @ReccaFlames
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -47,7 +60,7 @@
 - `CharSequence.toContain....regex(Regex)` => use `...matchFor(Regex)`
 
 ## Deprecations with 1.2.0
-- rename StringBuilder.appendln() to appendLine (to follow kotlin)
+- 
 
 ## Deprecations with 1.3.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
@@ -67,9 +80,8 @@ The following changes are planned:
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- dropped support for Kotlin 1.2
-- support for Kotlin 1.3 is deprecated and will be dropped with Atrium v1.2.0 (we emit languageLevel = 1.4, should still be consumable by Kotlin 1.3 as long as we don't use a feature which was introduced with Kotlin 1.4 -- no guarantee though)
-- use the IR compiler backend for JVM
+- dropped support for Kotlin 1.2 (support for Kotlin 1.3 is deprecated and will be dropped with Atrium v1.2.0 -- we will emit languageLevel = 1.4, which in theory should still be consumable by Kotlin 1.3 as long as we don't use a feature which was introduced with Kotlin 1.4 -- no guarantee though)
+- we use the IR compiler backend for JVM
 - dropped the support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17)
 
 *Unplanned*
