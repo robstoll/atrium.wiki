@@ -37,10 +37,7 @@
 <a name="improvements"></a>  
 # Improvements
 - also discourage the usage of notToEqual in case of nullable BigDecimal #1507 
-- use kotlin 1.8.21 but api/languageLevel 1.4 #1454 (except for the kotlin 1.3 module)
-- update to gradle 8.1.1 #1455 
-- rewrite build to build-logic #1465 => big thanks to @vlsi for the idea and most of the work
-- [typo fixed in README.md](https://github.com/robstoll/atrium/pull/1472) => thanks to @jufickel-b 
+- typo fixed in README.md #1472 => thanks to @jufickel-b 
 - restrict E in Expect<Optional<E>>.toBePresent to : Any #1509 => thanks to @Nikos-Tsiougranas 
 - add samples for BigDecimal expectation functions in api-infix #1505 => thanks to @VarunEnishetty 
 - samples for CharSequence.toContain.atMost #1517 => thanks to @Nikos-Tsiougranas 
@@ -51,7 +48,16 @@
 - samples for CharSequence.toContain...values #1519 => thanks to @Nikos-Tsiougranas 
 - samples for CharSequence.toContain...regex/matchFor #1521 => thanks to @Nikos-Tsiougranas 
 - samples for CharSequence.toContain...elementsOf #1522 => thanks to @Nikos-Tsiougranas 
+- samples for Iterable.toContain.exactly #1544 => thanks to @Nikos-Tsiougranas 
+- samples for Map.toContain....entry #1555 => thanks to @danherrera
+- samples for Map.toContain....entries #1556 => thanks to @danherrera
+- samples for Map.toContain....entriesOf #1557 => thanks to @danherrera
 - add JVM kotest sample project #1325 => thans to @ReccaFlames
+- use kotlin 1.8.21 but api/languageLevel 1.4 #1454 (except for the kotlin 1.3 module)
+- update to gradle 8.1.1 #1455 
+- rewrite build to build-logic #1465 => big thanks to @vlsi for the idea and most of the work
+- introduce (build)libs.versions.toml and move yarn.lock into /gradle #1566 
+
 
 <a name="deprecation"></a>  
 # Deprecation
