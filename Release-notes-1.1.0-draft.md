@@ -36,6 +36,7 @@
 
 <a name="improvements"></a>  
 # Improvements
+- change report for notToEqualNull #330 => thanks to @JordanllHarper
 - also discourage the usage of notToEqual in case of nullable BigDecimal #1507 
 - typo fixed in README.md #1472 => thanks to @jufickel-b 
 - restrict E in Expect<Optional<E>>.toBePresent to : Any #1509 => thanks to @Nikos-Tsiougranas 
