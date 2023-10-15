@@ -101,6 +101,7 @@ The following changes are planned:
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
 - we drop the kotlin_1_3 extension which was deprecated with Atrium 1.1.0
 - BulletPointProvider might use a BulletPointIdentifier from a different package
+- we might drop the experimental expectExtension such as `expect(...).withOptions` provide it in a different form
 
 <a name="migration"></a>
 # Migrating deprecated functionality
