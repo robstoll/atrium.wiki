@@ -60,7 +60,7 @@
 - update to gradle 8.1.1 #1455 
 - rewrite build to build-logic #1465 => big thanks to @vlsi for the idea and most of the work
 - introduce (build)libs.versions.toml and move yarn.lock into /gradle #1566 
-
+- create sample project to demonstrate how Atrium can be used in combination with TestNG #1562 => thanks to @Zuretto
 
 <a name="deprecation"></a>  
 # Deprecation
