@@ -16,61 +16,32 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- `CharSequence.toContain....matchFor(Regex)` as replacement for `...regex(Regex)` #1499 
-- Add notToBeAnInstanceOf #1400 => thanks to @AncutaIoan
-- introduce expectGrouped (ExpectGrouping) and group #1560 => see [data-driven testing](https://github.com/robstoll/atrium/tree/v1.1.0/README.md#data-driven-testing) for examples and explanation
+- no API additions this time
 
-## api-fluent-en_GB
-- no fluent only additions this time
+## api-fluent
+- introduce CharSequence...matchFor(Regex) as replacement of regex(Regex) #1499 (matchFor already exists in api-infix, thus api-fluent only)
 
-## api-infx-en_GB
+## api-infx
 - no infix only additions this time
 
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
-- none this time
+- withHelpOnFailureBasedOnDefinedSubject has now an `showOnlyIf` parameter which allows to define an optional predicate next to the check that the subject is present (otherwise the failure hint is not shown)
 
 <a name="fixes"></a>
 # Fixes
-- none this time
+- Library lacks support for IR compiler #1481 
+- workaround intellij KotlinJs bug which removes column numbers in stack traces #1655 
 
 <a name="improvements"></a>  
 # Improvements
-- change report for notToEqualNull #330 => thanks to @JordanllHarper
-- also discourage the usage of notToEqual in case of nullable BigDecimal #1507 
-- typo fixed in README.md #1472 => thanks to @jufickel-b 
-- restrict E in Expect<Optional<E>>.toBePresent to : Any #1509 => thanks to @Nikos-Tsiougranas 
-- add samples for BigDecimal expectation functions in api-infix #1505 => thanks to @VarunEnishetty 
-- samples for CharSequence.toContain.atMost #1517 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain.atLeast.butAtMost #1515 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain.atMost #1517 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain.exactly #1516 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain...value #1520 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain...values #1519 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain...regex/matchFor #1521 => thanks to @Nikos-Tsiougranas 
-- samples for CharSequence.toContain...elementsOf #1522 => thanks to @Nikos-Tsiougranas 
-- samples for Iterable.toContain.exactly #1544 => thanks to @Nikos-Tsiougranas 
-- samples for Map.toContain....entry #1555 => thanks to @danherrera
-- samples for Map.toContain....entries #1556 => thanks to @danherrera
-- samples for Map.toContain....entriesOf #1557 => thanks to @danherrera
-- add Map.toContain... infix samples #1567 => thanks to @danherrera
-- add CharSequence.ignoringCaseWithNotChecker sample #1571 
-- add JVM kotest sample project #1325 => thanks to @ReccaFlames
-- use kotlin 1.8.21 but api/languageLevel 1.4 #1454 (except for the kotlin 1.3 module)
-- update to gradle 8.1.1 #1455 
-- rewrite build to build-logic #1465 => big thanks to @vlsi for the idea and most of the work
-- introduce (build)libs.versions.toml and move yarn.lock into /gradle #1566 
-- create sample project to demonstrate how Atrium can be used in combination with TestNG #1562 => thanks to @Zuretto
+- apply publishing plugins, esp. tutteli-dokka only if env PUB is true #1612 
+- use IR-backend for JS
+- Improve/samples for Iterable.toContain.atLeast/butAtMost/atMost #1669 => thanks to @fergbaldo for some pre-work
+- 
 
 <a name="deprecation"></a>  
 # Deprecation
-- deprecated Kotlin 1.3 support, i.e. deprecated the package ch.tutteli.atrium.api.fluent.en_GB.kotlin_1_3  => we moved the functions to 
-  ch.tutteli.atrium.api.fluent.en_GB (same same for infix), use those instead
-- `CharSequence.toContain....regex(Regex)` => use `...matchFor(Regex)`
-- api-infix: keyValues in the context of mapLike => use entries
-
-## Deprecations with 1.2.0
-- 
 
 ## Deprecations with 1.3.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
@@ -90,17 +61,13 @@ The following changes are planned:
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- dropped support for Kotlin 1.2 (support for Kotlin 1.3 is deprecated and will be dropped with Atrium v1.2.0 -- we will emit languageLevel = 1.4, which in theory should still be consumable by Kotlin 1.3 as long as we don't use a feature which was introduced with Kotlin 1.4 -- no guarantee though)
-- we use the IR compiler backend for JVM
-- dropped the support for jdk 14 (i.e. we no longer build against it, most likely it still works without problems) and officially support jdk 17)
+- dropped support for Kotlin 1.3 
+- we use the IR compiler backend for JS
 
 *Unplanned*
-- was planned to be deprecated but Windows was in the way due to its case-insensitive file system: we renamed the package `ch.tutteli.atrium.api.fluent.en_GB.creating.charsequence.contains` to charsequence.toCtonain` but dropped the old instead of deprecation -- same same for the infix API => this is a binary backward-compatibility break, please re-compile
-- renamed parameter name of `Map... the keyValues` from keyValues to entries since `keyValues` is deprecated in favour of `entries`. We don't expect that people are using named parameters with the infix API (as they disallow to use a function as infix call). But in cas you do, then please give feedback.
-- fixed typo in mapLikeToCntain => mapLikeToContain, this is a bc break, please re-compile
+- we added an extra parameter (with default) to withHelpOnFailureBasedOnDefinedSubject, maybe a binary BC, please re-compile
 
-## Breaking Changes with 1.2.0
-- we will switch from LEGACY compiler backend to IR backend for JS
+## Breaking Changes with 1.3.0
 - we will drop support for translating the output - API will persist until 1.3.0 but we might already only use UsingDefaultTranslator
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
 - we drop the kotlin_1_3 extension which was deprecated with Atrium 1.1.0
