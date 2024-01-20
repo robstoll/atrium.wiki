@@ -9,7 +9,7 @@
 - [Migrating deprecated functionality](#migration)
 - [Sponsors](#sponsors)
 
-**Full Changelog**: https://github.com/robstoll/atrium/compare/v1.0.0...v1.1.0
+**Full Changelog**: https://github.com/robstoll/atrium/compare/v1.1.0...v1.2.0
 
 <a name="new-features"></a>
 # New Features
