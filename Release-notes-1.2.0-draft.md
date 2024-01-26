@@ -16,7 +16,7 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
-- no API additions this time
+-  add ListFeatureExtractor.last #1654 => thanks to @constantine-zubrilin
 
 ## api-fluent
 - introduce CharSequence...matchFor(Regex) as replacement of regex(Regex) #1499 (matchFor already exists in api-infix, thus api-fluent only)
@@ -26,7 +26,7 @@
 
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
-- withHelpOnFailureBasedOnDefinedSubject has now an `showOnlyIf` parameter which allows to define an optional predicate next to the check that the subject is present (otherwise the failure hint is not shown)
+- withHelpOnFailureBasedOnDefinedSubject has now an `showOnlyIf` parameter which allows to define an optional predicate next to the check that the subject is present (otherwise the failure hint is not shown) #1674 
 
 <a name="fixes"></a>
 # Fixes
@@ -38,10 +38,10 @@
 - apply publishing plugins, esp. tutteli-dokka only if env PUB is true #1612 
 - use IR-backend for JS
 - Improve/samples for Iterable.toContain.atLeast/butAtMost/atMost #1669 => thanks to @fergbaldo for some pre-work
-- 
 
 <a name="deprecation"></a>  
 # Deprecation
+- all enums in atrium-translations-de_CH were deprecated, switch to atrium-translations-en_GB
 
 ## Deprecations with 1.3.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
