@@ -29,6 +29,7 @@
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
 - withHelpOnFailureBasedOnDefinedSubject has now an `showOnlyIf` parameter which allows to define an optional predicate next to the check that the subject is present (otherwise the failure hint is not shown) #1674 
+- use better names than TSub, TExpected, TNotExpected #1706
 
 <a name="fixes"></a>
 # Fixes
