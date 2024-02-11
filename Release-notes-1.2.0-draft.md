@@ -16,7 +16,9 @@
 
 <a name="new-features-api"></a> 
 ## All APIs
--  add ListFeatureExtractor.last #1654 => thanks to @constantine-zubrilin
+- add ListFeatureExtractor.last #1654 => thanks to @constantine-zubrilin
+- add extractSubject #1703 => see also https://github.com/robstoll/atrium/blob/v1.2.0/README.md#subject-extraction
+- support the usage of third party expectation libraries - ease the migration to Atrium #1702
 
 ## api-fluent
 - introduce CharSequence...matchFor(Regex) as replacement of regex(Regex) #1499 (matchFor already exists in api-infix, thus api-fluent only)
@@ -32,12 +34,14 @@
 # Fixes
 - Library lacks support for IR compiler #1481 
 - workaround intellij KotlinJs bug which removes column numbers in stack traces #1655 
+- only last failing expectation(-group) is shown in reporting #1705
 
 <a name="improvements"></a>  
 # Improvements
 - apply publishing plugins, esp. tutteli-dokka only if env PUB is true #1612 
 - use IR-backend for JS
 - Improve/samples for Iterable.toContain.atLeast/butAtMost/atMost #1669 => thanks to @fergbaldo for some pre-work
+- add tests for reportOptions to MapToContainInOrderOnlyKeyValueExpectationsSpec #1129 => thanks to @simonNozaki for some pre-work
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -68,7 +72,7 @@ The following changes are planned:
 - we added an extra parameter (with default) to withHelpOnFailureBasedOnDefinedSubject, maybe a binary BC, please re-compile
 
 ## Breaking Changes with 1.3.0
-- we will drop support for translating the output - API will persist until 1.3.0 but we might already only use UsingDefaultTranslator
+- we will drop support for translating the output - API might persist until 2.0.0 but we might already only use UsingDefaultTranslator
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
 - we drop the kotlin_1_3 extension which was deprecated with Atrium 1.1.0
 - BulletPointProvider might use a BulletPointIdentifier from a different package
@@ -84,7 +88,7 @@ Please have a look at older release-notes in case you don't migrate from 1.0.0
 <a name="sponsors"></a> 
 # Sponsors
 
-We would like to thank &nbsp; [![Tegonal Genossenschaft](https://www.tegonal.com/assets/images/tegonal_text_logo_green.svg)](https://tegonal.com) (Tegonal Cooperative, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
+We would like to thank &nbsp; [![Tegonal Genossenschaft](https://docs.atriumlib.org/sponsors/tegonal_text_logo_green.svg)](https://tegonal.com) (Tegonal Cooperative, Bern, Switzerland) for sponsoring the time @robstoll is working on Atrium.
 
 *Are you using Atrium at work?* 
 
