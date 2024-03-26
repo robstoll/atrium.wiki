@@ -29,7 +29,7 @@
 <a name="new-features-logic-core"></a> 
 ## Logic / Core 
 - withHelpOnFailureBasedOnDefinedSubject has now an `showOnlyIf` parameter which allows to define an optional predicate next to the check that the subject is present (otherwise the failure hint is not shown) #1674 
-- use better names than TSub, TExpected, TNotExpected #1706
+- use better names than TSub, TExpected, TNotExpected #1706 (thanks to @vlsi for the idea)
 
 <a name="fixes"></a>
 # Fixes
@@ -43,10 +43,12 @@
 - use IR-backend for JS
 - Improve/samples for Iterable.toContain.atLeast/butAtMost/atMost #1669 => thanks to @fergbaldo for some pre-work
 - add tests for reportOptions to MapToContainInOrderOnlyKeyValueExpectationsSpec #1129 => thanks to @simonNozaki for some pre-work
+- samples for Iterable feature extractors #1569 => => thanks to @constantine-zubrilin
+- Hyperlink for atrium-fluent in Examples section of README routes to non-existant file #1718 => thanks to @lkorsman 
 
 <a name="deprecation"></a>  
 # Deprecation
-- all enums in atrium-translations-de_CH were deprecated, switch to atrium-translations-en_GB
+- all enums in atrium-translations-de_CH were deprecated, switch to atrium-translations-en_GB (we will drop it with Atrium v1.3.0)
 
 ## Deprecations with 1.3.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
@@ -70,12 +72,11 @@ The following changes are planned:
 - we use the IR compiler backend for JS
 
 *Unplanned*
-- we added an extra parameter (with default) to withHelpOnFailureBasedOnDefinedSubject, maybe a binary BC, please re-compile
+- we added an extra parameter (with default) to withHelpOnFailureBasedOnDefinedSubject, a binary BC, please re-compile
 
 ## Breaking Changes with 1.3.0
 - we will drop support for translating the output - API might persist until 2.0.0 but we might already only use UsingDefaultTranslator
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
-- we drop the kotlin_1_3 extension which was deprecated with Atrium 1.1.0
 - BulletPointProvider might use a BulletPointIdentifier from a different package
 - we might drop the experimental expectExtension such as `expect(...).withOptions` provide it in a different form
 
