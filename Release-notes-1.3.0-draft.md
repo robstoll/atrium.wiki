@@ -40,7 +40,7 @@
 # Deprecation
 - all enums in atrium-translations-de_CH were deprecated, switch to atrium-translations-en_GB (we will drop it with Atrium v1.3.0)
 
-## Deprecations with 1.3.0
+## Deprecations with 1.4.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
 - created own expectation function based on `assertionBuilder` or other types which are defined in core or logic. 
 - use an own expectation verb
@@ -58,13 +58,16 @@ The following changes are planned:
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- dropped support for Kotlin 1.3 
-- we use the IR compiler backend for JS
+- we dropped the support for atrium-translations-de_CH
+- we removed Translator- and related -Specs. Will only bother you in case you implemented an own Translator etc. As announced, Atrium drops support for translation. 
 
 *Unplanned*
-- we added an extra parameter (with default) to withHelpOnFailureBasedOnDefinedSubject, a binary BC, please re-compile
+- none this time
 
-## Breaking Changes with 1.3.0
+## Breaking Changes with 1.4.0
+- we will remove deprecated functionality in `impl` packages (sometimes without replacement). As always there are no backward compatibility guarantees for classes in `impl` packages, use at your own risk
+
+
 - we will drop support for translating the output - API might persist until 2.0.0 but we might already only use UsingDefaultTranslator
 - we might introduce interface groups for ReporterBuilder - binary compatibility break
 - BulletPointProvider might use a BulletPointIdentifier from a different package
