@@ -64,6 +64,11 @@ The following changes are planned:
 *Unplanned*
 - none this time
 
+"breaking internal changes" (no guarantees given, stated here in case you still used some of it):
+- FeatureExpectImpl renamed parameter `assertions` to `proofs` => you might need to rename your named arguments
+- 
+
+
 ## Breaking Changes with 1.4.0
 - we will remove deprecated functionality in `impl` packages (sometimes without replacement). As always there are no backward compatibility guarantees for classes in `impl` packages, use at your own risk
 
