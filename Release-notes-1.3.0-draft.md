@@ -64,7 +64,7 @@ The following changes are planned:
 *Unplanned*
 - none this time
 
-"breaking internal changes" (no guarantees given, stated here in case you still used some of it):
+*breaking internal changes* (no guarantees given, stated here in case you still used some of it):
 - FeatureExpectImpl renamed parameter `assertions` to `proofs` => you might need to rename your named arguments
 - 
 
