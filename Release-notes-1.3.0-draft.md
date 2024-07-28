@@ -1,7 +1,7 @@
 # Table of Content
 - [New Features](#new-features)
   - [API](#new-features-api)
-  - [Logic/Core aka write own expectation functions](#new-features-logic-core)
+  - [Core aka write own expectation functions](#new-features-core)
 - [Fixes](#fixes)
 - [Improvements](#improvements)
 - [Deprecation](#deprecation)
@@ -25,8 +25,10 @@
 - none this time
 
 <a name="new-features-logic-core"></a> 
-## Logic / Core 
-- none this time
+<a name="new-features-core"></a> 
+## Core 
+- simpler creation of Proofs (compared to Assertions) by incorporating the ProofContainer into the builder.
+- use a tree-like builder for creating Proofs (thanks to @vlsi for the idea)
 
 <a name="fixes"></a>
 # Fixes
@@ -34,11 +36,12 @@
 
 <a name="improvements"></a>  
 # Improvements
-- none this time
+- better error Reporting
 
 <a name="deprecation"></a>  
 # Deprecation
-- all enums in atrium-translations-de_CH were deprecated, switch to atrium-translations-en_GB (we will drop it with Atrium v1.3.0)
+- everything related with Assertion (Assertion, AssertionGroup, AssertionFormatter, assertionBuilder etc. etc.) was deprecated and will be removed with 2.0.0 at the latest -> switch to Proof, see [Migration](#migration) for hints
+- all Description...Expectation -> switch to Description...Proof => you can use the provided ReplaceWith (see also [Migration](#migration) for hints)
 
 ## Deprecations with 1.4.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
@@ -58,11 +61,15 @@ The following changes are planned:
 <a name="breaking-changes"></a>  
 # Breaking Changes
 *Planned* (previously deprecated or announced)
-- we dropped the support for atrium-translations-de_CH
-- we removed Translator- and related -Specs. Will only bother you in case you implemented an own Translator etc. As announced, Atrium drops support for translation. 
+
+=> TODO check what we did
+- we will drop support for translating the output - API might persist until 2.0.0 but we might already only use UsingDefaultTranslator
+- we might introduce interface groups for ReporterBuilder - binary compatibility break
+- BulletPointProvider might use a BulletPointIdentifier from a different package
+- we might drop the experimental expectExtension such as `expect(...).withOptions` provide it in a different form
 
 *Unplanned*
-- none this time
+- We switched from Translatable to InlineElement in few places which is source but not binary backward compatible => please re-compile
 
 *breaking internal changes* (no guarantees given, stated here in case you still used some of it):
 - FeatureExpectImpl renamed parameter `assertions` to `proofs` => you might need to rename your named arguments
@@ -70,13 +77,9 @@ The following changes are planned:
 
 
 ## Breaking Changes with 1.4.0
-- we will remove deprecated functionality in `impl` packages (sometimes without replacement). As always there are no backward compatibility guarantees for classes in `impl` packages, use at your own risk
+- we will remove deprecated functionality in `impl` packages (sometimes without replacement). As always there are no backward compatibility guarantees for classes in `impl` packages, use at your own risk.
 
 
-- we will drop support for translating the output - API might persist until 2.0.0 but we might already only use UsingDefaultTranslator
-- we might introduce interface groups for ReporterBuilder - binary compatibility break
-- BulletPointProvider might use a BulletPointIdentifier from a different package
-- we might drop the experimental expectExtension such as `expect(...).withOptions` provide it in a different form
 
 <a name="migration"></a>
 # Migrating deprecated functionality
