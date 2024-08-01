@@ -70,6 +70,7 @@ The following changes are planned:
 
 *Unplanned*
 - We switched from Translatable to InlineElement in few places which is source but not binary backward compatible => please re-compile
+- we changed the toString representation of Text, never rely on toString of any class in Atrium, they are never considered part of the public API
 
 *breaking internal changes* (no guarantees given, stated here in case you still used some of it):
 - FeatureExpectImpl renamed parameter `assertions` to `proofs` => you might need to rename your named arguments
