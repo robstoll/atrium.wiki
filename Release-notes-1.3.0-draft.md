@@ -71,6 +71,7 @@ The following changes are planned:
 *Unplanned*
 - We switched from Translatable to InlineElement in few places which is source but not binary backward compatible => please re-compile
 - we changed the toString representation of Text, never rely on toString of any class in Atrium, the outcome is never considered part of the public API
+- AtriumError.create now expects the rootAssertion, this should most likely not affect you but in case you create AtriumErrors on your own, add the Assertion from which the error results.
 
 *breaking internal changes* (no guarantees given, stated here in case you still used some of it):
 - FeatureExpectImpl renamed parameter `assertions` to `proofs` => you might need to rename your named arguments
