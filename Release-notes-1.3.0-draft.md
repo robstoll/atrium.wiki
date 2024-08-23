@@ -41,7 +41,9 @@
 <a name="deprecation"></a>  
 # Deprecation
 - everything related with Assertion (Assertion, AssertionGroup, AssertionFormatter, assertionBuilder etc. etc.) was deprecated and will be removed with 2.0.0 at the latest -> switch to Proof, see [Migration](#migration) for hints
-- all Description...Expectation -> switch to Description...Proof => you can use the provided ReplaceWith (see also [Migration](#migration) for hints)
+
+- everything related to Translatable (Untranslatable, TranslatableWithArgs) => use Text or another InlineElement
+  - all Description...Expectation -> switch to Description...Proof => you can use the provided ReplaceWith (see also [Migration](#migration) for hints)
 - everything in atrium-logic, we moved the functionality to core and will drop this module in the future (with 2.0.0 at the latest)
 
 ## Deprecations with 1.4.0
