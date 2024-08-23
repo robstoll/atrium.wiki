@@ -42,6 +42,7 @@
 # Deprecation
 - everything related with Assertion (Assertion, AssertionGroup, AssertionFormatter, assertionBuilder etc. etc.) was deprecated and will be removed with 2.0.0 at the latest -> switch to Proof, see [Migration](#migration) for hints
 - all Description...Expectation -> switch to Description...Proof => you can use the provided ReplaceWith (see also [Migration](#migration) for hints)
+- everything in atrium-logic, we moved the functionality to core and will drop this module in the future (with 2.0.0 at the latest)
 
 ## Deprecations with 1.4.0
 We will make a major refactoring on core and logic level. Those changes should not affect most Atrium users. It might affect you if you:
