@@ -82,6 +82,8 @@ The following changes are planned:
 ## Breaking Changes with 1.4.0
 - we will remove deprecated functionality in `impl` packages (sometimes without replacement). As always there are no backward compatibility guarantees for classes in `impl` packages, use at your own risk.
 
+## Breaking Changes with 2.0.0
+- we will switch the CharSequence toContain searches from a non-disjoint search to a disjoint search. Please contact us if you really on a non-disjoint search, we might introduce an option in this case.
 
 
 <a name="migration"></a>
