@@ -72,6 +72,7 @@ The following changes are planned:
 - we might drop the experimental expectExtension such as `expect(...).withOptions` provide it in a different form
 
 *Unplanned*
+- we updated kbox from 1.x to 3.x, should you use kbox as well, then you need to update to a 3.x version as well due to the removal of mapWithIndex (see https://github.com/robstoll/kbox/releases/tag/v2.0.0)
 - We switched from Translatable to InlineElement in few places which is source but not binary backward compatible => please re-compile
 - we changed the toString representation of Text, never rely on toString of any class in Atrium, the outcome is never considered part of the public API
 - AtriumError.create now expects the causingProof, this should most likely not affect you but in case you create AtriumErrors on your own, add the Proof from which the error results.
