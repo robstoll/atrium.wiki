@@ -85,6 +85,7 @@ The following changes are planned:
 
 ## Breaking Changes with 2.0.0
 - we will switch the CharSequence toContain searches from a non-disjoint search to a disjoint search. Please contact us if you really on a non-disjoint search, we might introduce an option in this case.
+- we will require jdk 17 and drop support for jdk 11
 
 
 <a name="migration"></a>
