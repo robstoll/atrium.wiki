@@ -73,7 +73,7 @@ We will discontinue the api-infix, this was the last release, create a feature r
 - [migrate CharSequenceToContainNotToContainExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/1960) - [#2031](https://github.com/robstoll/atrium/pull/2031) => thanks to @anson-ryea
 - [migrate CollectionExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2009) - [#2082](https://github.com/robstoll/atrium/pull/2082) => thanks to @TomerPacific
 - [migrate Fun0ExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2010) - [#2101](https://github.com/robstoll/atrium/pull/2101)
-- [mirate IterableExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2012) - [#2113](https://github.com/robstoll/atrium/pull/2113)
+- [migrate IterableExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2012) - [#2113](https://github.com/robstoll/atrium/pull/2113) => Thanks to @FelixSchwer for part of the work
 - [migrate IterableNotToContainValuesExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2014) - [#2086](https://github.com/robstoll/atrium/pull/2086) => thanks to @TomerPacific
 - [migrate IterableNotToHaveElementsOrAllExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2015) - [#2091](https://github.com/robstoll/atrium/pull/2091) => thanks to @TomerPacific
 - [migrate IterableNotToHaveElementsOrAnyExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2016) - [#2100](https://github.com/robstoll/atrium/pull/2100) => thanks to @TomerPacific
@@ -82,7 +82,9 @@ We will discontinue the api-infix, this was the last release, create a feature r
 - [migrate IterableToContainInAnyOrderAtLeast1ValuesExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2019) - [#2114](https://github.com/robstoll/atrium/pull/2114) => thanks to @TomerPacific
 - [migrate IterableToContainInAnyOrderNotOrAtMostValuesExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2023) - [#2127](https://github.com/robstoll/atrium/pull/2127) => thanks to @HusseinYasser
 - [migrate IterableToContainInAnyOrderOnlyValuesExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2025) - [#2080](https://github.com/robstoll/atrium/pull/2080), [#2090](https://github.com/robstoll/atrium/pull/2090) => thanks to @TomerPacific
-
+- [migrate IterableToContainInAnyOrderOnlyEntriesExpectationsSpec to kotlin-test](https://github.com/robstoll/atrium/issues/2024) - [#2188](https://github.com/robstoll/atrium/pull/2188) => thanks to @ShahriyarSheikh
+- Correct a broken link to a source file - [#2160](https://github.com/robstoll/atrium/pull/2160) => thanks to @liblit
+- correct capitalization in a usage hint - [#2164](https://github.com/robstoll/atrium/pull/2164) => thanks to @liblit
 
 <a name="deprecation"></a>  
 # Deprecation
@@ -146,11 +148,7 @@ Please consider to support the project as well by:
 - share your expectation functions with others
 - report bugs
 - provide feedback in case you miss a feature
-
-
-</hr>
-
-# 1.4.0
+# 2.0.0
 
 # Table of Content
 - [New Features](#new-features)
